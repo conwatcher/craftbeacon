@@ -774,6 +774,9 @@
     const NAME_ENDPOINT = 'https://craftbeacon-member-name.conwatcher.workers.dev';
     // Free-tier cap is enforced server-side (relay 429). The client no
     // longer counts messages — the daily count comes from relay headers.
+    // FREE_DAILY_CAP is display-only: it words the counter before the first
+    // reply. Once the relay's X-Daily-Limit header arrives, that value wins.
+    const FREE_DAILY_CAP = 30;
 
     // ── State ──────────────────────────────────────────────────────
     let history   = [];
@@ -1091,7 +1094,7 @@
       // a neutral line rather than a number that could misstate the real count.
       if (dailyUsed == null || dailyLimit == null) {
         el.className = 'counter';
-        el.textContent = 'Free coaching — a daily message limit applies';
+        el.textContent = `Free coaching: up to ${FREE_DAILY_CAP} messages a day`;
         return;
       }
       const left = dailyLimit - dailyUsed;
