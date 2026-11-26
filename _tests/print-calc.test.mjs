@@ -143,4 +143,28 @@ test('both: the two spines differ (headline case, 400 pp white)', () => {
   assert.ok(r.warnings.some((w) => w.code === 'spines-differ'));
 });
 
+/* (f) Software guides: every guide returns a non-empty list of non-empty strings, with and without bleed */
+const cfg = (await import('../assets/print-config.js')).default;
+const sampleNumbers = { pageW: '5.5', pageH: '8.5', top: '0.5', bottom: '0.5', inside: '0.625', outside: '0.5', bleedW: '0.125', bleedH: '0.25' };
+for (const key of Object.keys(cfg.guides)) {
+  for (const hasBleed of [false, true]) {
+    test(`guide "${key}" (bleed ${hasBleed}) returns non-empty steps with the numbers filled in`, () => {
+      const g = cfg.guides[key];
+      assert.ok(g.name && g.verified && g.sourceNote && g.canDo, 'guide has name, verified, sourceNote, canDo');
+      const steps = g.steps(sampleNumbers, hasBleed);
+      assert.ok(Array.isArray(steps) && steps.length > 0);
+      steps.forEach((s) => assert.ok(typeof s === 'string' && s.length > 0));
+      assert.ok(!steps.join(' ').includes('undefined'), 'no unfilled placeholders');
+    });
+  }
+}
+test('Scrivener 3 (Windows) guide has nine steps and carries the entered numbers', () => {
+  const steps = cfg.guides.scrivenerwin.steps(sampleNumbers, false);
+  assert.equal(steps.length, 9);
+  const all = steps.join(' ');
+  assert.ok(all.includes('Width 5.5" and Height 8.5"'));
+  assert.ok(all.includes('Top 0.5", Bottom 0.5", Inside 0.625", Outside 0.5"'));
+  assert.ok(cfg.guides.scrivenerwin.steps(sampleNumbers, true).join(' ').includes('plus 0.125" in width and 0.25" in height'));
+});
+
 console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ', 0 failed'));

@@ -31,7 +31,7 @@
   // Only these four events, each with at most one fixed-vocabulary label.
   var ALLOWED = {
     print_calculate:          'platform',   // kdp | ingram | both
-    print_guide_view:         'guide',      // word | libreoffice | googledocs
+    print_guide_view:         'guide',      // word | libreoffice | googledocs | scrivenerwin
     print_copy:               'field',      // which number was copied, e.g. spine
     print_step_report_click:  null
   };

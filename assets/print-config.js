@@ -142,6 +142,28 @@
             'Open the file in Word or in the free LibreOffice Writer, and follow that guide here with the same numbers.'
           ];
         }
+      },
+      scrivenerwin: {
+        name: 'Scrivener 3 (Windows)',
+        verified: '2026-11-26',
+        sourceNote: 'Tested on Scrivener 3.1.6 for Windows, Nov 26, 2026, compiling to PDF, and checked against the Scrivener 3 user manual for Windows (section 24.19).',
+        canDo: { customSize: true, mirroredMargins: true },
+        steps: function (c, hasBleed) {
+          var s = [
+            'File > Compile. At the top of the Compile Overview window, set "Compile For" to PDF. Do not use Print: in testing, printing to a PDF kept the wide margin on the left of every page instead of alternating.',
+            'In the Formats list, click "Paperback (6" x 9")". Click the + at the bottom of the list and choose "Duplicate & Edit Format". Built-in formats cannot be changed, so you always work on a copy.',
+            'In the Compile Format Designer, name your copy. Under "Save To," choose My Formats (every project on this computer) or Project Formats (this project only). Click "Page Settings" in the list on the left.',
+            'Untick "Use project page settings." If "Use default paper size" is ticked, untick that too.',
+            'Click Page Setup. Open the Paper Size dropdown, scroll to the very bottom of the long list and choose Custom, then click the "..." button beside it. Set Width ' + c.pageW + '" and Height ' + c.pageH + '".' +
+              (hasBleed ? ' (Bleed on: the page size is trim plus ' + c.bleedW + '" in width and ' + c.bleedH + '" in height.)' : '') +
+              ' Ignore the margin boxes in this small window; the Margins button sets the margins your book uses. Click OK, then OK again.',
+            'Under Headers and Footers, on the Options tab, tick "Use facing pages (alternating margins, header and footer)." The Paperback copy has it ticked already, but copies of Modern or Manuscript do not. Do this before the next step, or the Inside and Outside boxes will not appear.',
+            'Click Margins. Enter Top ' + c.top + '", Bottom ' + c.bottom + '", Inside ' + c.inside + '", Outside ' + c.outside + '". Leave the Header and Footer margins as they are. (The inside margin already holds the binding space.)',
+            'Click Save. Back in Compile Overview, select your copy in the Formats list. In the right-hand panel, check that the "Compile" dropdown near the top points at your manuscript folder and that its documents are ticked, then click Compile.',
+            'Open the PDF and check it before you upload. In Edge, use the two-page view and tick "Show cover page during two-page view": the wide margins should meet in the middle of each spread. If your page count changes, recheck the Inside margin.'
+          ];
+          return s;
+        }
       }
     }
   };
