@@ -1136,10 +1136,50 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
           if (head) head.click();
         }
         card.scrollIntoView({ block: 'start' });
+        settleOn(card);
         if (PURCHASED) {
           var emailInput = card.querySelector('input[id$="-email"]');
           if (emailInput) emailInput.focus({ preventScroll: true });
         }
+      }
+
+      // The smooth scroll above is aimed before late fonts and images have
+      // finished, and a long smooth scroll can also stop a few pixels short, so
+      // the card can end up off its mark (seen once in Facebook's in-app browser
+      // on a cold load). Once the fonts are in AND the page has stopped moving
+      // for a moment, check where the card is and, if it is off, jump to it
+      // instantly. Correcting while the smooth scroll is still running would
+      // fight it, so we wait for it to finish. If the reader has scrolled or
+      // touched the page since landing, leave them where they are.
+      var settleToken = 0, readerMoved = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+        window.addEventListener(type, function () { readerMoved = true; }, { passive: true });
+      });
+      function settleOn(card) {
+        var token = ++settleToken;
+        readerMoved = false;
+        function correct() {
+          var want = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+          if (Math.abs(card.getBoundingClientRect().top - want) <= 1) return;
+          // html has scroll-behavior: smooth; switch it off for this one jump.
+          var root = document.documentElement, was = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          card.scrollIntoView({ block: 'start' });
+          root.style.scrollBehavior = was;
+        }
+        function waitForQuiet() {
+          var lastY = -1, quietSince = performance.now(), started = quietSince;
+          (function tick() {
+            if (token !== settleToken || readerMoved) return;
+            var now = performance.now(), y = window.pageYOffset;
+            if (y !== lastY) { lastY = y; quietSince = now; }
+            // Quiet for 200 ms, or give up waiting after 3 s and check anyway.
+            if (now - quietSince >= 200 || now - started > 3000) return correct();
+            requestAnimationFrame(tick);
+          })();
+        }
+        var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+        fontsReady.catch(function () { /* carry on without it */ }).then(waitForQuiet);
       }
 
       window.addEventListener('hashchange', function () { if (CONFIG) landOnTarget(); });
