@@ -1,0 +1,390 @@
+/* Sketchkey landing page. Mobile-first; no JavaScript; no third-party loads. */
+
+/* Source Sans 3 (SIL Open Font License 1.1), self-hosted, latin subset only. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #1E3A5F;       /* logo, headings, links */
+  --paper: #F5F3EE;     /* page background */
+  --graphite: #2B2B2B;  /* body text */
+  --red: #C0392B;       /* buttons and large marks only, never small text */
+  --amber-bg: #FFE9A8;  /* open-marker blanks for Patrick */
+  --amber-ink: #5A3D00;
+  --card: #FBFAF7;      /* slight paper-white fill */
+  --grid: rgba(30, 58, 95, 0.07);
+  --font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--graphite);
+  background-color: var(--paper);
+  /* Graph paper: faint gridlines in two directions, no image. */
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+a { color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: #fff;
+  z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+main:focus { outline: none; }
+
+/* Read by screen readers, not shown on screen. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  color: var(--ink);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Visible blank that needs Patrick: small amber chip. */
+.marker {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px dashed #B07D00;
+  border-radius: 3px;
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Red-pencil button: the only place red sits behind text (large, bold). */
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 0 #8E2A20;
+}
+.button:hover { background: #A93226; }
+.button:focus-visible { outline-color: var(--ink); }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: rgba(245, 243, 238, 0.92);
+  border-bottom: 1px solid rgba(30, 58, 95, 0.18);
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.logo { width: 11rem; }
+.jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jump a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.jump a:hover { text-decoration: underline; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 2rem 0 1.5rem; }
+.hero-grid { display: grid; gap: 2rem; }
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  letter-spacing: -0.01em;
+}
+.lede { font-size: 1.2rem; margin: 0 0 1.5rem; }
+.hero-card {
+  margin: 0 auto;
+  max-width: 17rem;
+  padding: 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+/* Ownership strip: a four-item list. Phones: 2x2 grid, no dividers.
+   From 48rem: four even columns across the full width, thin ink dividers. */
+.strip {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-top: 1px solid rgba(30, 58, 95, 0.18);
+  border-bottom: 1px solid rgba(30, 58, 95, 0.18);
+  background: rgba(251, 250, 247, 0.85);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem 1.5rem;
+}
+.strip li { white-space: nowrap; }
+
+/* ---------- Sections ---------- */
+.section { padding: 2.75rem 0; }
+.section h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+}
+.section h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+.section .wrap > :last-child { margin-bottom: 0; }
+.section p, .section li { max-width: 44rem; }
+
+/* How it works: numbered steps with a red-pencil circle (large mark). */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 1.1rem;
+}
+.steps li {
+  position: relative;
+  padding-left: 3.25rem;
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 2rem;
+  text-align: center;
+  background: var(--card);
+}
+.steps strong { color: var(--ink); }
+
+/* Rent vs. Own: boxed three-point treatment. */
+.own-rent { font-size: 1.2rem; font-weight: 600; }
+.own-box {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+.own-box li {
+  max-width: none;
+  padding: 1.1rem 1.25rem;
+  border: 1.5px solid var(--ink);
+  border-left: 6px solid var(--red);
+  border-radius: 6px;
+  background: var(--card);
+}
+.own-box strong { color: var(--ink); }
+
+.price-note {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--ink);
+  background: rgba(251, 250, 247, 0.9);
+  font-size: 0.95rem;
+}
+.ticks, .addons { padding-left: 1.25rem; }
+.ticks li, .addons li { margin-bottom: 0.4rem; }
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.pages li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(30, 58, 95, 0.35);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.95rem;
+}
+
+/* Examples: annotated screenshots of the demo site. */
+.shots {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.shot { margin: 0; }
+.shot--tall { max-width: 20rem; }
+.shot-frame {
+  position: relative;
+  padding: 0.5rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+}
+.shot-marks {
+  position: absolute;
+  inset: 0.5rem;
+  width: calc(100% - 1rem);
+  height: calc(100% - 1rem);
+  overflow: visible;
+}
+.pencil {
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pencil--light { opacity: 0.55; }
+.badge circle { fill: var(--card); stroke: var(--red); stroke-width: 4; }
+.badge text {
+  fill: var(--graphite);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 40px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.shot-title {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+.callouts { margin: 0; padding-left: 1.5rem; }
+.callouts li { margin-bottom: 0.2rem; }
+
+.qa h3 { margin: 1.5rem 0 0.25rem; font-size: 1.15rem; }
+.qa h3:first-child { margin-top: 0; }
+.qa p { margin: 0; }
+
+.inquiry {
+  text-align: center;
+  background: rgba(251, 250, 247, 0.9);
+  border-top: 1px solid rgba(30, 58, 95, 0.18);
+}
+.inquiry p { margin-left: auto; margin-right: auto; }
+.privacy { font-size: 0.95rem; }
+
+.site-footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(30, 58, 95, 0.18);
+  font-size: 0.95rem;
+  text-align: center;
+}
+.site-footer p { margin: 0; overflow-wrap: anywhere; }
+
+@media (min-width: 48rem) {
+  .logo { width: 13rem; }
+  .section { padding: 3.5rem 0; }
+  .own-box { grid-template-columns: repeat(3, 1fr); }
+  .strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 1rem 0;
+  }
+  .strip li { padding: 0.2rem 2rem; }
+  .strip li + li { border-left: 1px solid var(--ink); }
+  .shots {
+    grid-template-columns: 2.6fr 1fr;
+    align-items: start;
+    gap: 2.5rem;
+  }
+  .shot--tall { max-width: none; }
+  .hero { padding: 3.5rem 0 3rem; }
+  .hero-grid {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 3rem;
+  }
+  .hero-card { max-width: 24rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
