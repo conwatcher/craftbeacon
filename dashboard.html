@@ -461,18 +461,28 @@
 /* ── Upload ───────────────────────────────────── */
     .upload-btn {
       background: none;
-      border: none;
+      border: 1px solid var(--border-medium);
       cursor: pointer;
-      padding: 4px 6px;
-      color: var(--text-muted);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px 0 10px;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.85rem;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       transition: color 0.2s, background 0.2s;
     }
     .upload-btn:hover { color: var(--text-secondary); background: var(--bg-elevated); }
+    .upload-btn svg { flex-shrink: 0; }
+    @media (max-width: 420px) {
+      .upload-btn { padding: 0; }
+      .upload-btn-label { display: none; }
+    }
 
     .file-indicator {
       display: flex;
@@ -717,10 +727,11 @@
         <button class="file-remove-btn" onclick="removeFile()" aria-label="Remove file">×</button>
       </div>
       <div class="input-row">
-        <button class="upload-btn" id="uploadBtn" onclick="document.getElementById('fileInput').click()" aria-label="Attach file" style="display:none;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        <button class="upload-btn" id="uploadBtn" onclick="document.getElementById('fileInput').click()" aria-label="Attach file" title="Attach a chapter or section (.docx, .md, .txt)" style="display:none;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          <span class="upload-btn-label" aria-hidden="true">Attach</span>
         </button>
-        <input type="file" id="fileInput" accept=".txt,.md" style="display:none;" onchange="handleFileSelect(event)">
+        <input type="file" id="fileInput" accept=".txt,.md,.docx" style="display:none;" onchange="handleFileSelect(event)">
         <textarea
           class="chat-input"
           id="chatInput"
@@ -736,7 +747,7 @@
         </button>
       </div>
       <div class="counter" id="counter" style="display:none;"></div>
-      <div class="input-hint" id="inputHint" style="display:none;">Attach a passage or chapter for feedback &mdash; Markdown (.md) and plain text (.txt), one section at a time.</div>
+      <div class="input-hint" id="inputHint" style="display:none;">Attach a chapter or section for feedback &mdash; Word (.docx), Markdown (.md) or plain text (.txt), up to about 25,000 words. For a whole manuscript, use the Health Report on the Tools page.</div>
     </div>
 
     <div class="report-modal-overlay" id="reportModalOverlay">
@@ -786,15 +797,13 @@
     let busy          = false;
     let currentUser   = null;
     let attachedFile  = null;
-    const CHAR_LIMIT  = 50000;
+    const CHAR_LIMIT  = 150000;
 
     // ── System Prompt ──────────────────────────────────────────────
  
     // ── Tier helpers ───────────────────────────────────────────────
-    // Tier now arrives already-resolved on the user object, fetched
+    // The tier arrives already resolved on the user object, fetched
     // straight from Supabase's members.tier column in buildUserFromSession().
-    // This replaces the old Outseta _planUid lookup, which the Supabase
-    // magic-link session never populates.
     function detectTier(user) {
       return (user && user.tier) || 'free';
     }
@@ -852,18 +861,18 @@
       const bodyEl  = document.getElementById('welcomeBody');
       if (!heading || !bodyEl) return;
 
-      // 1. Do we have a real name straight from Outseta?
-      // Must be a non-empty, non-email value. Outseta sometimes returns an
-      // empty string rather than null when no name was given — that must
-      // count as "no name," or we'd greet "Welcome back, ." and skip capture.
+      // 1. Do we have a real name on the signed-in user?
+      // The user object comes from buildUserFromSession(). An empty string
+      // or an email address counts as "no name," or we'd greet
+      // "Welcome back, ." and skip name capture.
       let name = null;
-      const outsetaName = currentUser && currentUser.FirstName
+      const sessionName = currentUser && currentUser.FirstName
         ? currentUser.FirstName.trim() : '';
-      if (outsetaName && !looksLikeEmail(outsetaName)) {
-        name = outsetaName;
+      if (sessionName && !looksLikeEmail(sessionName)) {
+        name = sessionName;
       }
 
-      // 2. No Outseta name — ask our own store if we've saved one before.
+      // 2. No name on the session: ask our own member-name store.
       let hasMemory = false;
       if (!name || tier !== 'free') {
         try {
@@ -973,15 +982,13 @@
       const file = event.target.files[0];
       if (!file) return;
 
-      const reader = new FileReader();
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
 
-      reader.onload = function(e) {
-        let text = e.target.result;
-
-        // Strip basic DOCX XML down to readable text if needed
-        
+      // Shared final step for every file type: check the length of the
+      // extracted text against the cap, then attach it.
+      function attachText(text) {
         if (text.length > CHAR_LIMIT) {
-          alert(`This file is too long to attach in one session — it contains ${text.length.toLocaleString()} characters and the limit is ${CHAR_LIMIT.toLocaleString()} (roughly a long chapter). Please upload one section at a time.`);
+          alert(`This file is too long to attach in one session — it contains ${text.length.toLocaleString()} characters and the limit is ${CHAR_LIMIT.toLocaleString()} (roughly 25,000 words). Please attach a few chapters at a time. For a whole manuscript, the Manuscript Health Report on the Tools page reads the full book.`);
           event.target.value = '';
           return;
         }
@@ -990,9 +997,139 @@
         document.getElementById('fileIndicatorName').textContent = file.name;
         document.getElementById('fileIndicator').style.display = 'flex';
         event.target.value = '';
-      };
+      }
 
-      reader.readAsText(file);
+      if (ext === 'txt' || ext === 'md') {
+        const reader = new FileReader();
+        reader.onload = function(e) { attachText(e.target.result); };
+        reader.readAsText(file);
+        return;
+      }
+
+      const unreadable = 'Sorry, this file couldn’t be read. It may be damaged, password-protected, or an older Word (.doc) file. Try opening it in Word or Google Docs and using “Save As” to save a newer Word (.docx) file or plain text (.txt), then attach that.';
+
+      if (ext !== 'docx') {
+        alert(unreadable);
+        event.target.value = '';
+        return;
+      }
+
+      if (typeof DecompressionStream === 'undefined') {
+        alert('This browser can’t read Word files. Please save the file as plain text (.txt) and attach that, or update your browser and try again.');
+        event.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        let text;
+        try {
+          text = await extractDocxText(e.target.result);
+        } catch (err) {
+          alert(unreadable);
+          event.target.value = '';
+          return;
+        }
+        if (!text) {
+          alert('No readable text was found in this file. Please check that it’s the right document and try again.');
+          event.target.value = '';
+          return;
+        }
+        attachText(text);
+      };
+      reader.onerror = function() {
+        alert(unreadable);
+        event.target.value = '';
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // ── Word (.docx) text extraction, dependency-free ─────────────
+    // A .docx is a ZIP archive. Find word/document.xml through the ZIP's
+    // central directory, inflate it with the browser's built-in
+    // DecompressionStream, then keep only the text runs. Mirrors the
+    // Tools Worker's parser. Throws on anything it can't read.
+    async function extractDocxText(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const view  = new DataView(buffer);
+
+      // 1. End-of-central-directory record, scanning backward from the end.
+      let eocd = -1;
+      const floor = Math.max(0, bytes.length - 65557);
+      for (let i = bytes.length - 22; i >= floor; i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error('not a zip');
+
+      const entryCount = view.getUint16(eocd + 10, true);
+      const cdOffset   = view.getUint32(eocd + 16, true);
+
+      // 2. Walk the central directory looking for word/document.xml.
+      const decoder = new TextDecoder('utf-8');
+      let target = null;
+      let p = cdOffset;
+      for (let i = 0; i < entryCount; i++) {
+        if (p + 46 > bytes.length || view.getUint32(p, true) !== 0x02014b50) break;
+        const method      = view.getUint16(p + 10, true);
+        const compSize    = view.getUint32(p + 20, true);
+        const nameLen     = view.getUint16(p + 28, true);
+        const extraLen    = view.getUint16(p + 30, true);
+        const commentLen  = view.getUint16(p + 32, true);
+        const localOffset = view.getUint32(p + 42, true);
+        const name = decoder.decode(bytes.subarray(p + 46, p + 46 + nameLen));
+        if (name === 'word/document.xml') {
+          target = { method, compSize, localOffset };
+          break;
+        }
+        p += 46 + nameLen + extraLen + commentLen;
+      }
+      if (!target) throw new Error('no document.xml');
+
+      // 3. Local file header: skip the name and extra field to reach the data.
+      const lo = target.localOffset;
+      if (lo + 30 > bytes.length || view.getUint32(lo, true) !== 0x04034b50) {
+        throw new Error('bad local header');
+      }
+      const dataStart = lo + 30 + view.getUint16(lo + 26, true) + view.getUint16(lo + 28, true);
+      const sizeKnown = target.compSize > 0 && target.compSize !== 0xffffffff;
+      const slice = bytes.subarray(dataStart, sizeKnown ? dataStart + target.compSize : cdOffset);
+
+      // 4. Method 8 is deflate; method 0 is stored as is.
+      let xmlBytes;
+      if (target.method === 8) {
+        const stream = new Blob([slice]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        xmlBytes = new Uint8Array(await new Response(stream).arrayBuffer());
+      } else if (target.method === 0) {
+        xmlBytes = slice;
+      } else {
+        throw new Error('unsupported compression');
+      }
+
+      // 5. XML to plain text. Only the contents of <w:t> runs are kept, so
+      // tracked-change deletions (<w:delText>) and field codes stay out.
+      // Tabs and breaks become marker characters first, so whitespace that
+      // sits between the XML tags themselves is never mistaken for text.
+      const TAB = '\u0001', BREAK = '\u0002';
+      const xml = decoder.decode(xmlBytes)
+        .replace(/<w:tab\/>/g, TAB)
+        .replace(/<w:br[^>]*\/>/g, BREAK)
+        .replace(/<\/w:p>/g, BREAK);
+      const pieces = [];
+      const re = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>|\u0001|\u0002/g;
+      let m;
+      while ((m = re.exec(xml)) !== null) {
+        if (m[1] !== undefined) pieces.push(m[1]);
+        else pieces.push(m[0] === TAB ? '\t' : '\n');
+      }
+      return pieces.join('')
+        .replace(/<[^>]*>/g, '')
+        .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+        .replace(/&amp;/g, '&')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
     }
 
     function removeFile() {
