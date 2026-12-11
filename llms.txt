@@ -7,6 +7,7 @@ CraftBeacon is organized into three coaching lanes: Writing (the craft of the ma
 ## Core pages
 
 - [Home](https://thecraftbeacon.com/): what CraftBeacon is, the three coaching lanes and membership pricing
+- [What CraftBeacon offers](https://thecraftbeacon.com/services.html): the free tools, the Writing, Marketing and Production lanes, Premium and Author Tools on one page
 - [Author tools](https://thecraftbeacon.com/tools.html): one-press written diagnostic reports, including the free Manuscript Health Report
 - [The Beacon Brief](https://thecraftbeacon.com/newsletter.html): biweekly craft newsletter, one topic explored in depth per issue
 
