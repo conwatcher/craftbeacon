@@ -97,6 +97,20 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
     }
     .nav-links a:hover { color: var(--cb-amber); }
     .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .btn-nav-login {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cb-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .btn-nav-login:hover { color: var(--cb-text); }
+
     .btn-nav-signup {
       font-family: 'Crimson Pro', serif;
       font-size: 0.82rem;
@@ -373,6 +387,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       <li class="nav-signin-mobile"><a href="/login.html">Sign in</a></li>
     </ul>
     <div class="nav-actions">
+      <button class="btn-nav-login" onclick="window.location.href='/login.html'">Sign in</button>
       <button class="btn-nav-signup" onclick="window.location.href='/login.html'">Start free</button>
       <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
         <span></span><span></span><span></span>
