@@ -1,0 +1,62 @@
+/* CraftBeacon consent banner. Loaded by /assets/consent.js only when the
+   banner is shown. Fixed colours (not theme variables) so it reads the same
+   on the light pages and the dark payment-confirmed page. Accept and
+   Decline are styled identically: equal prominence by design. */
+.cb-consent {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10000;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.4rem 1.3rem;
+  background: #ffffff;
+  color: #1b1e4a;
+  border: 1px solid rgba(27,30,74,0.16);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(15,17,41,0.22);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: left;
+}
+.cb-consent[hidden] { display: none; }
+.cb-consent p { margin: 0; }
+.cb-consent-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem !important;
+}
+.cb-consent-text { color: #4f5478; }
+.cb-consent-text a { color: #0e7268; text-decoration: underline; text-underline-offset: 0.15em; }
+.cb-consent-text a:hover { color: #1b1e4a; }
+.cb-consent-current {
+  margin-top: 0.5rem !important;
+  font-size: 0.82rem;
+  color: #4f5478;
+}
+.cb-consent-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.cb-consent-btn {
+  flex: 1 1 0;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #0e7268;
+  background: #ffffff;
+  border: 1.5px solid #0e7268;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+.cb-consent-btn:hover { background: rgba(14,114,104,0.10); }
+.cb-consent-btn:focus-visible,
+.cb-consent-text a:focus-visible {
+  outline: 3px solid #5b47c2;
+  outline-offset: 2px;
+}

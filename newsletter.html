@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net https://*.mailerlite.com https://*.mlcdn.com; style-src 'self' 'unsafe-inline' https://*.mailerlite.com https://*.mlcdn.com; font-src 'self' data: https://*.mailerlite.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net https://assets.mailerlite.com; connect-src 'self' https://*.conwatcher.workers.dev https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net https://*.mailerlite.com; frame-src https://*.mailerlite.com; form-action 'self' https://docs.google.com https://*.mailerlite.com; base-uri 'self'; object-src 'none'">
   <!-- Google tag (gtag.js) -->
+  <!-- Consent (EU/UK visitors are asked first). Must run before GA and Meta. -->
+  <script src="/assets/consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRZ967M5K9"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -777,6 +779,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
     </div>
     <ul class="footer-links">
       <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="/privacy.html#cookies" data-cb-consent-open>Cookie settings</a></li>
       <li><a href="terms.html">Terms</a></li>
       <li><a href="resources.html">Resources</a></li>
       <li><a href="services.html">What We Offer</a></li>
