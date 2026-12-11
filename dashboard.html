@@ -398,6 +398,15 @@
     }
 
     /* ── Input area ───────────────────────────────── */
+    /* Main landmark around the message list and input box. It passes the
+       .app flex column through so .messages still fills the height. */
+    .chat-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
     .input-area {
       padding: 18px 28px 22px;
       border-top: 1px solid var(--border-subtle);
@@ -708,7 +717,7 @@
       </div>
     </header>
 
-    
+    <main id="main" class="chat-main">
     <div class="messages" id="messagesArea">
       <div class="welcome" id="welcomeState">
         <h2 id="welcomeHeading">Welcome to CraftBeacon</h2>
@@ -749,6 +758,7 @@
       <div class="counter" id="counter" style="display:none;"></div>
       <div class="input-hint" id="inputHint" style="display:none;">Attach a chapter or section for feedback &mdash; Word (.docx), Markdown (.md) or plain text (.txt), up to about 25,000 words. For a whole manuscript, use the Health Report on the Tools page.</div>
     </div>
+    </main>
 
     <div class="report-modal-overlay" id="reportModalOverlay">
       <div class="report-modal">
