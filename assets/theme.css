@@ -99,6 +99,13 @@ body .btn-nav-signup {
   color: var(--cb-amber); border: 1.5px solid var(--cb-amber); border-radius: 8px;
 }
 body .btn-nav-signup:hover { background: var(--cb-amber-dim); }
+/* Six nav links ("What we offer" added Dec 2026) only fit on one line at the
+   normal spacing from about 1200px wide. Below 981px the hamburger menu takes
+   over, so in between the gaps and side padding tighten a little. */
+@media (min-width: 981px) and (max-width: 1199px) {
+  body .nav-links { gap: 1rem; }
+  body .cb-nav { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
 
 /* Buttons */
 body .btn-primary {
