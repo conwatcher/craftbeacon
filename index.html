@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net https://assets.mailerlite.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.mailerlite.com; font-src 'self' data: https://fonts.gstatic.com https://assets.mailerlite.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net https://assets.mailerlite.com; connect-src 'self' https://*.conwatcher.workers.dev https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net https://*.mailerlite.com; frame-src https://*.mailerlite.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net https://assets.mailerlite.com; style-src 'self' 'unsafe-inline' https://assets.mailerlite.com; font-src 'self' data: https://assets.mailerlite.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net https://assets.mailerlite.com; connect-src 'self' https://*.conwatcher.workers.dev https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net https://*.mailerlite.com; frame-src https://*.mailerlite.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
   <!-- Meta Pixel Base Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -39,9 +39,11 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
   <link rel="apple-touch-icon" href="/assets/favicon-192.png" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <!-- Self-hosted fonts. The two preloads are the heading and body faces seen
+       in the hero, so they start downloading before the CSS asks for them. -->
+  <link rel="preload" href="/assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/crimson-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts.css" />
 
   <!-- Shared light palette - must precede the page's own <style> so page rules win -->
   <link rel="stylesheet" href="/assets/theme.css">
@@ -1250,7 +1252,14 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
     </div>
 
     <div class="hero-image">
-      <img src="assets/hero-lighthouse.jpg" alt="A lighthouse beam cutting through fog at night" />
+      <!-- WebP (10 KB) for every current browser, JPG (95 KB) as the fallback.
+           This is the largest thing on screen at load, so it is fetched at high
+           priority and never lazy-loaded. width/height are the file's own pixels;
+           the CSS still sets the displayed size. -->
+      <picture>
+        <source srcset="assets/hero-lighthouse.webp" type="image/webp" />
+        <img src="assets/hero-lighthouse.jpg" alt="A lighthouse beam cutting through fog at night" width="1080" height="488" fetchpriority="high" />
+      </picture>
     </div>
 
   </section>

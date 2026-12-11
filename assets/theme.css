@@ -16,7 +16,10 @@
    Do not rename anything here.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+/* Inter (the --cb-ui face below) is self-hosted: its @font-face rules live
+   in /assets/fonts.css, which each page links alongside this file. It used
+   to be an @import from Google Fonts here, which made every page wait for
+   theme.css, then Google's stylesheet, then the font file, one after another. */
 
 :root {
   /* ─── Surfaces ─── */
