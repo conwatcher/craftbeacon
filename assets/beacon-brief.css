@@ -1,0 +1,408 @@
+/* ============================================================
+   The Beacon Brief archive — shared styles
+   Used by beacon-brief-archive.html and every page in
+   /beacon-brief/. Linked AFTER /assets/theme.css, so the
+   palette variables resolve and theme.css's shared component
+   layer (body .cb-nav etc.) still wins where it applies.
+
+   Nav, mobile nav and footer rules are copied from guide.html
+   so these pages look like the other content pages.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cb-dark);
+  color: var(--cb-text);
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Nav ── */
+.cb-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 3rem;
+  background: rgba(var(--cb-bg-rgb),0.97);
+  border-bottom: 0.5px solid var(--cb-border);
+  backdrop-filter: blur(6px);
+}
+.nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 2.25rem; list-style: none; }
+.nav-links a {
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cb-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--cb-amber); }
+.nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+.btn-nav-login {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cb-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.btn-nav-login:hover { color: var(--cb-text); }
+.btn-nav-signup {
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cb-amber);
+  background: transparent;
+  border: 0.5px solid var(--cb-amber);
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-nav-signup:hover { background: var(--cb-amber-dim); }
+
+/* ── Page header ── */
+.bb-header {
+  background: var(--cb-wash);
+  border-bottom: 0.5px solid var(--cb-border);
+  padding: 4.5rem 3rem 3.5rem;
+}
+.bb-header-inner { max-width: 720px; margin: 0 auto; }
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cb-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 1.75rem;
+  height: 0.5px;
+  background: var(--cb-amber);
+}
+.bb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 1.25rem;
+}
+.bb-date {
+  font-family: var(--cb-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cb-text);
+}
+.bb-special {
+  display: inline-block;
+  font-family: var(--cb-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cb-violet);
+  background: var(--cb-violet-dim);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.bb-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.7rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--cb-text);
+}
+.bb-header h1 em { color: var(--cb-amber); }
+.bb-header .bb-intro {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--cb-muted);
+  line-height: 1.8;
+  margin-top: 1rem;
+  max-width: 620px;
+}
+
+/* ── Issue body ── */
+.bb-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3.5rem 3rem 4.5rem;
+}
+.bb-article p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
+}
+.bb-article h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--cb-text);
+  margin: 2.5rem 0 1rem;
+}
+.bb-article a { color: var(--cb-amber); text-underline-offset: 2px; }
+.bb-article a:hover { color: var(--cb-text); }
+.bb-rule {
+  border: none;
+  border-top: 1px solid var(--cb-border);
+  margin: 2.75rem 0;
+}
+.bb-rule + h2 { margin-top: 0; }
+/* The reader question in issues 1 and 2 */
+.bb-question {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.35rem !important;
+  line-height: 1.45 !important;
+  color: var(--cb-text);
+  border-left: 3px solid var(--cb-amber);
+  padding: 0.2rem 0 0.2rem 1.25rem;
+  margin: 0 0 1.75rem;
+}
+.bb-article .bb-motto {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--cb-amber);
+}
+p.bb-motto-line { font-size: 1.3rem; margin-top: 1.75rem; }
+.bb-readmore-label {
+  font-family: var(--cb-ui);
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cb-amber);
+  margin: 2rem 0 0.25rem !important;
+}
+.bb-steps { list-style: none; counter-reset: bb-step; margin: 0 0 1.25rem; }
+.bb-steps li {
+  counter-increment: bb-step;
+  position: relative;
+  padding-left: 2rem;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 0.85rem;
+}
+.bb-steps li::before {
+  content: counter(bb-step) '.';
+  position: absolute;
+  left: 0;
+  font-family: 'Playfair Display', serif;
+  color: var(--cb-amber);
+}
+.bb-steps li > em:first-child { color: var(--cb-amber); }
+.bb-standalone-link { font-weight: 600; }
+
+/* ── Subscribe block (issue pages and the archive list) ── */
+.bb-subscribe {
+  margin-top: 3rem;
+  background: var(--cb-surface);
+  box-shadow: var(--cb-card-shadow);
+  border: 0.5px solid var(--cb-border);
+  border-radius: var(--cb-radius);
+  padding: 2rem 2.25rem;
+  text-align: center;
+}
+.bb-subscribe p { font-size: 1.15rem; line-height: 1.7; margin: 0; }
+.bb-subscribe a { color: var(--cb-amber); font-weight: 600; text-underline-offset: 3px; }
+.bb-subscribe a:hover { color: var(--cb-text); }
+
+/* ── Previous / next / archive links ── */
+.bb-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.bb-pager a {
+  display: block;
+  background: var(--cb-surface);
+  border: 0.5px solid var(--cb-border);
+  border-radius: var(--cb-radius);
+  box-shadow: var(--cb-card-shadow);
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: var(--cb-text);
+  transition: box-shadow 0.2s;
+}
+.bb-pager a:hover { box-shadow: var(--cb-card-shadow-hover); }
+.bb-pager .bb-pager-next { grid-column: 2; text-align: right; }
+.bb-pager-label {
+  display: block;
+  font-family: var(--cb-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cb-amber);
+  margin-bottom: 0.25rem;
+}
+.bb-pager-title {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.bb-back {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-family: var(--cb-ui);
+  font-size: 0.9rem;
+}
+.bb-back a { color: var(--cb-amber); font-weight: 600; text-decoration: none; }
+.bb-back a:hover { text-decoration: underline; }
+
+/* ── Archive list ── */
+.bb-list { list-style: none; border-top: 0.5px solid var(--cb-border); }
+.bb-list li {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-bottom: 0.5px solid var(--cb-border);
+}
+.bb-list-date {
+  font-family: var(--cb-ui);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--cb-muted);
+}
+.bb-list-entry { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.75rem; }
+.bb-list a {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  color: var(--cb-text);
+  text-decoration: none;
+}
+.bb-list a:hover { color: var(--cb-amber); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Footer ── */
+.cb-footer {
+  padding: 2.25rem 3rem;
+  border-top: 0.5px solid var(--cb-border);
+  background: rgba(var(--cb-bg-rgb),0.98);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cb-amber);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.footer-links { display: flex; flex-wrap: wrap; row-gap: 0.6rem; gap: 1.75rem; list-style: none; }
+.footer-links a {
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--cb-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-copy {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--cb-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── Mobile navigation (matches index.html) ── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  margin-left: 4px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--cb-muted);
+  transition: background 0.2s;
+}
+.nav-hamburger:hover span { background: var(--cb-amber); }
+.nav-links .nav-faq-mobile,
+.nav-links .nav-signin-mobile { display: none; }
+
+@media (max-width: 980px) {
+  .cb-nav { position: sticky; flex-wrap: nowrap; row-gap: 0; padding: 1rem 1.25rem; }
+  .nav-links { display: none; }
+  .nav-actions .btn-nav-login { display: none; }
+  .nav-hamburger { display: flex; }
+
+  .nav-mobile-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    order: 0;
+    width: auto;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cb-dark);
+    border-bottom: 0.5px solid var(--cb-border);
+    padding: 1.25rem 1.5rem 1.5rem;
+    gap: 0;
+    z-index: 199;
+  }
+  .nav-mobile-open .nav-links li { border-bottom: 0.5px solid var(--cb-border); }
+  .nav-mobile-open .nav-links li:last-child { border-bottom: none; }
+  .nav-mobile-open .nav-links a { display: block; padding: 0.85rem 0; font-size: 0.9rem; }
+  .nav-links .nav-faq-mobile,
+  .nav-links .nav-signin-mobile { display: list-item; }
+}
+
+@media (max-width: 900px) {
+  .bb-header { padding: 3rem 1.5rem 2.5rem; }
+  .bb-header h1 { font-size: 2rem; }
+  .bb-main { padding: 2.5rem 1.5rem 3.5rem; }
+  .cb-footer { padding: 2rem 1.5rem; }
+}
+
+@media (max-width: 600px) {
+  .bb-pager { grid-template-columns: 1fr; }
+  .bb-pager .bb-pager-next { grid-column: 1; }
+  .bb-list li { grid-template-columns: 1fr; }
+  .bb-subscribe { padding: 1.75rem 1.25rem; }
+  .bb-question { font-size: 1.2rem !important; }
+}
