@@ -253,6 +253,21 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       transform: translateY(-1px);
     }
 
+    /* ─── Quiet link to the issue archive, under the Subscribe button.
+       A plain text link on purpose: it must not compete with Subscribe. ─── */
+    .nl-hero-archive {
+      display: block;
+      width: fit-content;
+      margin: 1rem auto 0;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--cb-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .nl-hero-archive:hover { color: var(--cb-amber); }
+
     /* ─── What's Inside ─── */
     .nl-inside {
       position: relative;
@@ -655,6 +670,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       <h1 id="newsletter-heading">The <em>Beacon Brief</em></h1>
       <p class="nl-hero-sub">The writing coach that never writes for you — now in your inbox every other week. One craft principle drawn out in depth, a reader question answered, and the occasional observation from inside the practice.</p>
       <a href="#signup-form" class="nl-hero-cta" onclick="fbq('trackCustom', 'SubscribeClick', {placement: 'hero'}); gtag('event', 'subscribe_cta_click', {placement: 'hero'});">Subscribe free</a>
+      <a href="beacon-brief-archive.html" class="nl-hero-archive" onclick="if (window.gtag) gtag('event', 'archive_link_click', {placement: 'hero'});">Read past issues</a>
     </div>
   </section>
 
