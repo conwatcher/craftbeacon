@@ -1460,11 +1460,20 @@
       try {
         const endpoint = tier === 'free' ? COUNSELOR : RELAY;
 
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (localStorage.getItem('cb_token') || '') },
-          body: JSON.stringify({ messages: history, user_id: currentUser ? currentUser.Email : null })
-        });
+        // Dec 2026: give up after 120 s so a hung request can't spin forever.
+        const controller = new AbortController();
+        const timer = setTimeout(function() { controller.abort(); }, 120000);
+        let res;
+        try {
+          res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (localStorage.getItem('cb_token') || '') },
+            body: JSON.stringify({ messages: history, user_id: currentUser ? currentUser.Email : null }),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timer);
+        }
 
         // Both the relay and the Counselor return 429 on the server-side daily cap.
         if (res.status === 429) throw new Error('daily-limit');
@@ -1478,6 +1487,8 @@
         // note sets that expectation instead of a live-typing cursor.
         const data = await res.json();
         full = data.reply || '';
+        // Dec 2026: an empty reply is a failure, never a blank bubble in history.
+        if (!full.trim()) throw new Error('relay');
         const note = wrap.querySelector('.typing-note');
         if (note) note.remove();
         inner.className = 'bubble';
@@ -1501,6 +1512,13 @@
         }
 
       } catch(err) {
+        // Dec 2026: take the unanswered turn back out of history so the next
+        // send doesn't carry it twice, and put the text back for an easy resend.
+        const last = history[history.length - 1];
+        if (last && last.role === 'user' && last.content === fullContent) {
+          history.pop();
+          if (!input.value) input.value = text;
+        }
         const note = wrap.querySelector('.typing-note');
         if (note) note.remove();
         inner.className = 'bubble';
