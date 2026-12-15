@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net https://assets.mailerlite.com; style-src 'self' 'unsafe-inline' https://assets.mailerlite.com; font-src 'self' data: https://assets.mailerlite.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net https://assets.mailerlite.com; connect-src 'self' https://*.conwatcher.workers.dev https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net https://*.mailerlite.com; frame-src https://*.mailerlite.com https://www.facebook.com; form-action 'self' https://docs.google.com https://www.facebook.com; base-uri 'self'; object-src 'none'">
+  <!-- Google tag (gtag.js) -->
+  <!-- Consent (EU/UK visitors are asked first). Must run before GA and Meta. -->
+  <script src="/assets/consent.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FRZ967M5K9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FRZ967M5K9');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraftBeacon — About</title>
+  <meta name="description" content="Why CraftBeacon exists and who is behind it: a coach for authors that helps you finish and publish properly, and never writes for you." />
+
+  <!-- Meta Pixel Base Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1659330215146600');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Base Code -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/Favicon-Navy.png" />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="/assets/fonts.css" />
+
+  <!-- Shared light palette — must precede the page's own <style> so page rules win -->
+  <link rel="stylesheet" href="/assets/theme.css">
+
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ─── Base ─── */
+    body {
+      background: var(--cb-dark);
+      color: var(--cb-text);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Grain overlay ─── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* ─── Navigation ─── */
+    .cb-nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(var(--cb-bg-rgb),0.97);
+      border-bottom: 0.5px solid var(--cb-border);
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo img { height: 36px; width: auto; }
+    .nav-links { display: flex; gap: 2.25rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cb-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cb-amber); }
+    .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .btn-nav-login {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cb-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .btn-nav-login:hover { color: var(--cb-text); }
+
+    .btn-nav-signup {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cb-amber);
+      background: transparent;
+      border: 0.5px solid var(--cb-amber);
+      padding: 0.45rem 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-nav-signup:hover { background: var(--cb-amber-dim); }
+
+    /* ─── Column widths ───
+       The text column is held to about 65-70 characters a line. The photo
+       sits in its own column to the left on wide screens, and the header
+       spans both columns so the heading lines up with the photo's edge. */
+    :root {
+      --about-photo: 240px;
+      --about-gap: 3rem;
+      --about-text: 24.5em;
+    }
+
+    /* ─── Document header ─── */
+    .doc-head {
+      position: relative;
+      padding: 4.5rem 3rem 3rem;
+      overflow: hidden;
+      border-bottom: 0.5px solid var(--cb-border);
+    }
+    .doc-head-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--cb-dark);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.014 0.024' numOctaves='6' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.075'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' fill='%231b1e4a'/%3E%3C/svg%3E");
+      background-size: 400px 400px;
+    }
+    .doc-head-inner {
+      position: relative;
+      z-index: 1;
+      max-width: calc(var(--about-photo) + var(--about-gap) + var(--about-text));
+      margin: 0 auto;
+    }
+    .doc-head h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--cb-text);
+    }
+
+    /* ─── Document body ─── */
+    .doc-body {
+      display: grid;
+      grid-template-columns: var(--about-photo) minmax(0, var(--about-text));
+      column-gap: var(--about-gap);
+      justify-content: center;
+      align-items: start;
+      padding: 3.5rem 3rem 5rem;
+    }
+    .about-photo { grid-column: 1; }
+    .about-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: var(--cb-radius);
+      box-shadow: var(--cb-card-shadow);
+    }
+    .about-text { grid-column: 2; }
+    .doc-body p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--cb-muted);
+      line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+    .doc-body p.doc-intro { font-size: 1.08rem; color: var(--cb-text); margin-bottom: 1.5rem; }
+    .doc-body p strong { color: var(--cb-text); font-weight: 400; }
+    .doc-body a {
+      color: var(--cb-amber);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .doc-body a:hover { color: var(--cb-amber); }
+    .doc-body ul {
+      list-style: none;
+      margin: 0 0 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .doc-body ul li {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--cb-muted);
+      line-height: 1.7;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+    .doc-body ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--cb-amber);
+      opacity: 0.5;
+    }
+    .doc-body ul li strong { color: var(--cb-text); font-weight: 400; }
+
+    /* ─── Closing "Start free" link: the site's quiet secondary CTA (btn-ghost) ─── */
+    .about-cta {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--cb-border);
+    }
+    .doc-body .about-cta a.btn-ghost {
+      font-family: var(--cb-ui);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--cb-text);
+    }
+    .doc-body .about-cta a.btn-ghost:hover { color: var(--cb-amber); }
+
+    hr.divider { border: none; border-top: 0.5px solid var(--cb-border); margin: 0; }
+
+    /* ─── Footer ─── */
+    .cb-footer {
+      padding: 2.25rem 3rem;
+      border-top: 0.5px solid var(--cb-border);
+      background: rgba(var(--cb-bg-rgb),0.98);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--cb-amber);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .footer-links { display: flex; gap: 1.75rem; list-style: none; }
+    .footer-links a {
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--cb-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cb-amber); }
+    .footer-copy {
+      flex-basis: 100%;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--cb-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── Responsive ─── */
+    /* Below this width the photo moves above the text, in the same column. */
+    @media (max-width: 900px) {
+      .doc-head-inner { max-width: var(--about-text); }
+      .doc-body { grid-template-columns: minmax(0, var(--about-text)); }
+      .about-photo { grid-column: 1; width: var(--about-photo); max-width: 100%; margin-bottom: 2rem; }
+      .about-text { grid-column: 1; }
+    }
+    @media (max-width: 768px) {
+      .cb-nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .doc-head { padding: 3rem 1.5rem 2.25rem; }
+      .doc-head h1 { font-size: 2rem; }
+      .doc-body { padding: 2.5rem 1.5rem 3.5rem; }
+      .cb-footer { padding: 2rem 1.5rem; }
+    }
+    /* Footer links wrap instead of overflowing on narrow screens (FAQ link added) */
+    .footer-links { flex-wrap: wrap; row-gap: 0.6rem; }
+
+    /* ─── Mobile navigation (matches index.html) ─── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      margin-left: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--cb-muted);
+      transition: background 0.2s;
+    }
+    .nav-hamburger:hover span { background: var(--cb-amber); }
+    .nav-links .nav-faq-mobile,
+    .nav-links .nav-signin-mobile { display: none; }
+
+    @media (max-width: 980px) {
+      .cb-nav { position: sticky; flex-wrap: nowrap; row-gap: 0; padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .nav-actions .btn-nav-login { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .nav-mobile-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        order: 0;
+        width: auto;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--cb-dark);
+        border-bottom: 0.5px solid var(--cb-border);
+        padding: 1.25rem 1.5rem 1.5rem;
+        gap: 0;
+        z-index: 199;
+      }
+      .nav-mobile-open .nav-links li { border-bottom: 0.5px solid var(--cb-border); }
+      .nav-mobile-open .nav-links li:last-child { border-bottom: none; }
+      .nav-mobile-open .nav-links a {
+        display: block;
+        padding: 0.85rem 0;
+        font-size: 0.9rem;
+      }
+      .nav-links .nav-faq-mobile,
+      .nav-links .nav-signin-mobile { display: list-item; }
+    }
+  </style>
+  <link rel="canonical" href="https://thecraftbeacon.com/about.html" />
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CraftBeacon" />
+  <meta property="og:url" content="https://thecraftbeacon.com/about.html" />
+  <meta property="og:title" content="CraftBeacon — About" />
+  <meta property="og:description" content="Why CraftBeacon exists and who is behind it: a coach for authors that helps you finish and publish properly, and never writes for you." />
+  <meta property="og:image" content="https://thecraftbeacon.com/assets/hero-lighthouse.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CraftBeacon — About" />
+  <meta name="twitter:description" content="Why CraftBeacon exists and who is behind it: a coach for authors that helps you finish and publish properly, and never writes for you." />
+  <meta name="twitter:image" content="https://thecraftbeacon.com/assets/hero-lighthouse.jpg" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="cb-nav" role="navigation" aria-label="Main navigation">
+    <a class="nav-logo" href="/">
+      <img src="assets/Logo-Navy.png" alt="" />
+      <span class="nav-wordmark">CraftBeacon</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#philosophy">How it works</a></li>
+      <li><a href="services.html">What we offer</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="/#tiers">Pricing</a></li>
+      <li class="nav-faq-mobile"><a href="/#faq">FAQ</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="newsletter.html">Newsletter</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li class="nav-signin-mobile"><a href="/login.html">Sign in</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-nav-login" onclick="window.location.href='/login.html'">Sign in</button>
+      <button class="btn-nav-signup" onclick="window.location.href='/login.html'">Start free</button>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- DOCUMENT HEADER -->
+  <header class="doc-head">
+    <div class="doc-head-bg"></div>
+    <div class="doc-head-inner">
+      <h1>About CraftBeacon</h1>
+    </div>
+  </header>
+
+  <hr class="divider" />
+
+  <!-- DOCUMENT BODY -->
+  <main class="doc-body">
+    <div class="about-photo">
+      <img src="assets/craftbeacon-patrick.png" width="800" height="800" alt="Patrick, founder of CraftBeacon" loading="lazy">
+    </div>
+
+    <div class="about-text">
+      <p class="doc-intro">Hello, I'm Patrick. I built CraftBeacon to help authors get their books finished and published properly.</p>
+
+      <p>Publishing has been around for hundreds of years, and it is a noble thing to take part in. It also has rules: platform policies, file requirements, and a process that doesn't bend for newcomers. I've watched writers who poured years into a manuscript lose their accounts, and the royalties they'd earned, over a policy they never knew existed. Too much of what circulates is guesswork passed along with confidence. I don't think that should happen to anyone who has done the hard part.</p>
+
+      <p>So CraftBeacon is built around three goals:</p>
+      <ul>
+        <li><strong>Steer clear of scams.</strong> Know who is worth your time and who is just filling your mailbox.</li>
+        <li><strong>Don't pay for what you can do yourself.</strong> Some things are worth paying for. Many aren't.</li>
+        <li><strong>Don't break a rule you didn't know was there.</strong> Learn the requirements before they cost you a book.</li>
+      </ul>
+
+      <p>I want to get you to the finish line in the easiest, cheapest, and most enjoyable way I can.</p>
+
+      <p><strong>Why I'm the one building it.</strong> Much of my career was administrative investigation and compliance. I sat on arbitration boards, served as arbiter for a couple of years, and investigated cases that included copyright disputes. I wrote policies, curriculum, and manuals for the State of Indiana's Department of Corrections and emergency services departments. I'm an author too, so I've worked through the writing, editing, and publishing sides myself.</p>
+
+      <p>CraftBeacon coaches. It finds what isn't working, asks the questions that get you unstuck, and sends you back to your own page. It never writes for you. That's the point.</p>
+
+      <p>Questions are welcome: <a href="mailto:patrick@thecraftbeacon.com">patrick@thecraftbeacon.com</a></p>
+
+      <p class="about-cta"><a class="btn-ghost" href="/login.html">Start free</a></p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="cb-footer" role="contentinfo">
+    <div class="footer-brand">
+      <div class="footer-logo-text">CraftBeacon</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="/privacy.html#cookies" data-cb-consent-open>Cookie settings</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="services.html">What We Offer</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:patrick@thecraftbeacon.com">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 CraftBeacon · thecraftbeacon.com · The writing coach that never writes for you.</p>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      const nav = document.querySelector('.cb-nav');
+      const btn = document.getElementById('navHamburger');
+      const isOpen = nav.classList.toggle('nav-mobile-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        const nav = document.querySelector('.cb-nav');
+        const btn = document.getElementById('navHamburger');
+        nav.classList.remove('nav-mobile-open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Open navigation menu');
+      });
+    });
+  </script>
+</body>
+</html>
