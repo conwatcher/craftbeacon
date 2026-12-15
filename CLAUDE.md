@@ -16,9 +16,11 @@ The `craftbeacon-relay-v2` `SYSTEM_PROMPT` uses a **two-mode structure** to fix 
 
 CraftBeacon is kept brand-separate from Patrick's book universe (Red Foundations Publishing). No Red Foundations references in site footers or copy — this was removed deliberately.
 
+Customer testimonials go on the site only with the customer's written approval, quoted as approved (trims allowed only where they said so).
+
 ## Stack
 
-- **Front end:** GitHub Pages, 19 static HTML pages at the top level (the `sketchkey/guides/` folder is separate, see below). Repo `conwatcher/craftbeacon` (public).
+- **Front end:** GitHub Pages, 22 static HTML pages at the top level, including `about.html` (the `sketchkey/guides/` folder is separate, see below). Repo `conwatcher/craftbeacon` (public).
 - **Relay layer:** Cloudflare Workers (nine live) — `craftbeacon-relay-v2` (main API relay), `craftbeacon-report-request` (report requests), `craftbeacon-tools` (Author Tools), `craftbeacon-counselor` (Publishing Guidance Counselor), `craftbeacon-summarizer` (daily session summaries), `craftbeacon-member-name`, `craftbeacon-signup-bridge`, `craftbeacon-stripe-webhook` (listens for Stripe subscription events and keeps the Supabase `members` table in sync with what each member pays for), `monkeys-paw` (a personal experiment, not part of the product: a toy mini-AI that plays "Monkey's Paw" with deliberately literal answers; only Patrick has used it).
 - **AI:** Anthropic API — Haiku for free tier, Sonnet for paid.
 - **Auth/membership:** Supabase Auth (magic-link sign-in via `login.html`) + Stripe Payment Links; membership tier lives in the Supabase `members` table. Outseta was retired Sep 22, 2026: sign-in and member data are Supabase, payments are Stripe Payment Links, transactional email is Resend.

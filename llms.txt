@@ -11,6 +11,7 @@ CraftBeacon is organized into three coaching lanes: Writing (the craft of the ma
 - [Author tools](https://thecraftbeacon.com/tools.html): one-press written diagnostic reports, including the free Manuscript Health Report
 - [The Beacon Brief](https://thecraftbeacon.com/newsletter.html): biweekly craft newsletter, one topic explored in depth per issue
 - [The Beacon Brief archive](https://thecraftbeacon.com/beacon-brief-archive.html): past issues of the newsletter, published in full
+- [About](https://thecraftbeacon.com/about.html): why CraftBeacon exists and who builds it
 
 ## Author tools
 
