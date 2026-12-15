@@ -65,6 +65,7 @@ Do not modify, reorder, or "clean up" these. The Lead event must fire only on re
 - **Single-purpose landing pages** (newsletter, signup/pricing, ad landing pages): strip the global nav links. Keep the logo linking home as the one escape hatch, and keep Sign in / Start free — those are conversion actions, not distractions.
 - **Content and SEO pages** (`journey.html`, `guide.html`, `resources.html`): keep full nav. These exist to build trust and rank organically; we *want* readers wandering deeper into the site.
 - The rule: strip nav only where the page has a single transactional ask.
+- **About** (`about.html`) is footer-only by design. The main nav is for CraftBeacon's tools and operations; Privacy, Terms, Cookie settings and About live in the footer.
 
 ## Machine layout
 
@@ -74,11 +75,13 @@ Drive layout and folder locations are kept in the global file, `C:\Users\conwa\.
 
 ## Working with Patrick on this repo
 
-- **Read the actual deployed file before writing changes.** Pull from `raw.githubusercontent.com/conwatcher/craftbeacon/main/[filename]` — that matches what's live, unlike a fetch of the rendered site.
-- Deliver changes as find-and-replace operations. Patrick applies them in VS Code and reads through each edit to understand the logic — he'll flag anything that doesn't make sense rather than applying blind.
-- One change at a time, confirm before the next.
+- **Read the actual files before writing changes.** The local repo is the source of truth; confirm against `raw.githubusercontent.com/conwatcher/craftbeacon/main/[filename]` only when the local copy might be behind the live site.
+- Patrick usually hands over a `HANDOFF.md`. Process the whole file straight through, commit locally with descriptive messages, and do not push. Patrick reviews all the diffs together, then pushes himself.
+- Stop and notify Patrick only for a real blocker: something ambiguous, or anything that can't proceed without his decision. He is reachable on his phone. Routine choices covered by the handoff are not blockers.
+- Do not change anything outside the handoff's scope without saying so in the final summary (for example, extra files touched or a shared stylesheet changed).
+- Test command: `node --test "_tests/*.test.mjs"` (plain `node --test _tests/` fails on Node 24).
 - For significant relay changes, use the parallel-Worker pattern: deploy a new Worker first, update the dashboard `RELAY` constant, keep the original as instant rollback.
-- For new Workers, mirror first — read the actual payload before writing logic against assumed field names.
+- For new Workers, mirror first. Read the actual payload before writing logic against assumed field names.
 
 ## Authorship-distinction flag
 
