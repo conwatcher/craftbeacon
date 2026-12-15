@@ -435,6 +435,41 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       margin: 0;
     }
 
+    /* ─── Voice: one author's words, quoted as approved ─── */
+    .cb-voice {
+      padding: 5rem 3rem;
+      background: var(--cb-dark);
+    }
+    .cb-voice figure {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cb-voice blockquote::before {
+      /* Decorative opening mark; the "/ ''" keeps screen readers from announcing it. */
+      content: '\201C';
+      content: '\201C' / '';
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      line-height: 1;
+      height: 2.25rem;
+      color: var(--cb-amber);
+    }
+    .cb-voice blockquote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--cb-text);
+    }
+    .cb-voice figcaption {
+      margin-top: 1.4rem;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--cb-muted);
+    }
+
     /* ─── Lanes ─── */
     .cb-lanes {
       position: relative;
@@ -1089,7 +1124,8 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       .hero-content h1 { font-size: 2.35rem; }
       .hero-image { position: relative; width: calc(100% + 2.5rem); max-width: none; margin: 2.25rem -1.25rem 0; height: 260px; }
       .hero-image img { height: 260px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); }
-      .cb-diag, .cb-philosophy, .cb-lanes, .cb-tiers { padding: 3.75rem 1.25rem; }
+      .cb-diag, .cb-philosophy, .cb-voice, .cb-lanes, .cb-tiers { padding: 3.75rem 1.25rem; }
+      .cb-voice blockquote p { font-size: 1.3rem; }
       .diag-header h2 { font-size: 1.8rem; }
       .diag-grid { grid-template-columns: 1fr; }
       .trust-inner { grid-template-columns: 1fr; gap: 1.1rem; }
@@ -1297,6 +1333,20 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ═══════════════════════════════════
+       AUTHOR VOICE (testimonial)
+       Quoted exactly as the author approved it. No ratings, no headshot,
+       no Review/Rating schema, and nothing beyond her own words.
+  ═══════════════════════════════════ -->
+  <section class="cb-voice" aria-label="What an author says">
+    <figure>
+      <blockquote>
+        <p>The writing coach I didn't know I needed. It doesn't try to write your book for you — it helps you become a better writer.</p>
+      </blockquote>
+      <figcaption>Julie Tan, author of <cite>Hameward Bend – a family's journey home</cite></figcaption>
+    </figure>
   </section>
 
   <!-- ═══════════════════════════════════
