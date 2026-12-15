@@ -99,19 +99,12 @@ body .btn-nav-signup {
   color: var(--cb-amber); border: 1.5px solid var(--cb-amber); border-radius: 8px;
 }
 body .btn-nav-signup:hover { background: var(--cb-amber-dim); }
-/* Seven nav links ("What we offer" and "About" added Dec 2026) only fit on
-   one line at the normal spacing from about 1280px wide. Below 981px the
-   hamburger menu takes over, so in between the gaps and side padding
-   tighten a little. */
-@media (min-width: 981px) and (max-width: 1279px) {
+/* Six nav links ("What we offer" added Dec 2026) only fit on one line at the
+   normal spacing from about 1200px wide. Below 981px the hamburger menu takes
+   over, so in between the gaps and side padding tighten a little. */
+@media (min-width: 981px) and (max-width: 1199px) {
   body .nav-links { gap: 1rem; }
   body .cb-nav { padding-left: 1.25rem; padding-right: 1.25rem; }
-}
-/* Seven links ("About" added Dec 2026) wrap just above the hamburger
-   breakpoint, so the narrowest desktop band tightens once more. */
-@media (min-width: 981px) and (max-width: 1079px) {
-  body .nav-links { gap: 0.6rem; }
-  body .nav-links a { letter-spacing: 0.04em; }
 }
 
 /* Buttons */
