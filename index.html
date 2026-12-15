@@ -435,39 +435,74 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       margin: 0;
     }
 
-    /* ─── Voice: one author's words, quoted as approved ─── */
+    /* ─── Voice: authors' words, quoted as approved ───
+       A navy band so the quotes stand apart from the light sections around
+       it. Text colors measured on the navy and on the brightest point of
+       the teal glow: label #7fd1c4 8.9:1 / 7.7:1, quotes #f5f4fb
+       14.4:1 / 12.6:1, attribution #c9cbe6 9.9:1 / 8.6:1. */
     .cb-voice {
       padding: 5rem 3rem;
-      background: var(--cb-dark);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(var(--cb-accent-rgb), 0.18), transparent 60%),
+        var(--cb-text);
+    }
+    .cb-voice-label {
+      font-family: var(--cb-ui);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #7fd1c4;
+      margin: 0 0 2.75rem;
+    }
+    .cb-voice-quotes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1120px;
+      margin: 0 auto;
     }
     .cb-voice figure {
-      max-width: 720px;
-      margin: 0 auto;
+      margin: 0;
+      padding: 0 3rem;
       text-align: center;
     }
+    .cb-voice figure + figure {
+      border-left: 1px solid rgba(245,244,251,0.18);
+    }
     .cb-voice blockquote::before {
-      /* Decorative opening mark; the "/ ''" keeps screen readers from announcing it. */
+      /* Decorative opening mark; the "/ ''" keeps screen readers from announcing it.
+         The two background gradients are the lighthouse beams either side of
+         the mark, fading out to transparent. */
       content: '\201C';
       content: '\201C' / '';
       display: block;
+      width: calc(2 * var(--beam) + 3rem);
+      max-width: 100%;
+      margin: 0 auto;
+      --beam: clamp(64px, 8.5vw, 110px);
       font-family: 'Playfair Display', serif;
-      font-size: 4rem;
+      font-size: 4.75rem;
       line-height: 1;
-      height: 2.25rem;
-      color: var(--cb-amber);
+      height: 2.6rem;
+      color: var(--cb-amber-light);
+      background:
+        linear-gradient(to left, rgba(127,209,196,0.75), transparent) left 0.3em / var(--beam) 1.5px no-repeat,
+        linear-gradient(to right, rgba(127,209,196,0.75), transparent) right 0.3em / var(--beam) 1.5px no-repeat;
     }
+    .cb-voice blockquote { margin: 0; }
     .cb-voice blockquote p {
       font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 400;
-      line-height: 1.45;
-      color: var(--cb-text);
+      line-height: 1.5;
+      color: #f5f4fb;
     }
     .cb-voice figcaption {
       margin-top: 1.4rem;
       font-size: 1rem;
       font-weight: 300;
-      color: var(--cb-muted);
+      color: #c9cbe6;
     }
 
     /* ─── Lanes ─── */
@@ -1118,6 +1153,9 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
 
     @media (max-width: 1000px) {
       .diag-grid { grid-template-columns: repeat(2, 1fr); }
+      /* Narrow two-column band: smaller quote text keeps the lines readable. */
+      .cb-voice figure { padding: 0 2rem; }
+      .cb-voice blockquote p { font-size: 1.3rem; }
     }
     @media (max-width: 768px) {
       .cb-hero { padding: 3.5rem 1.25rem 0; }
@@ -1126,6 +1164,15 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       .hero-image img { height: 260px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); mask-image: linear-gradient(to bottom, transparent 0%, #000 35%); }
       .cb-diag, .cb-philosophy, .cb-voice, .cb-lanes, .cb-tiers { padding: 3.75rem 1.25rem; }
       .cb-voice blockquote p { font-size: 1.3rem; }
+      .cb-voice-quotes { grid-template-columns: 1fr; }
+      .cb-voice figure { padding: 0; }
+      .cb-voice figure + figure {
+        border-left: none;
+        border-top: 1px solid rgba(245,244,251,0.18);
+        margin-top: 2.5rem;
+        padding-top: 2.5rem;
+      }
+      .cb-voice blockquote::before { --beam: 48px; }
       .diag-header h2 { font-size: 1.8rem; }
       .diag-grid { grid-template-columns: 1fr; }
       .trust-inner { grid-template-columns: 1fr; gap: 1.1rem; }
@@ -1335,17 +1382,26 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
   </section>
 
   <!-- ═══════════════════════════════════
-       AUTHOR VOICE (testimonial)
-       Quoted exactly as the author approved it. No ratings, no headshot,
-       no Review/Rating schema, and nothing beyond her own words.
+       AUTHOR VOICES (testimonials)
+       Quoted exactly as each author approved. No ratings, no headshots,
+       no Review/Rating schema, and nothing beyond their own words.
   ═══════════════════════════════════ -->
-  <section class="cb-voice" aria-label="What an author says">
-    <figure>
-      <blockquote>
-        <p>The writing coach I didn't know I needed. It doesn't try to write your book for you — it helps you become a better writer.</p>
-      </blockquote>
-      <figcaption>Julie Tan, author of <cite>Hameward Bend – a family's journey home</cite></figcaption>
-    </figure>
+  <section class="cb-voice" aria-label="What authors say">
+    <p class="cb-voice-label">What authors say</p>
+    <div class="cb-voice-quotes">
+      <figure>
+        <blockquote>
+          <p>The writing coach I didn't know I needed. It doesn't try to write your book for you — it helps you become a better writer.</p>
+        </blockquote>
+        <figcaption>Julie Tan, author of <cite>Hameward Bend – a family's journey home</cite></figcaption>
+      </figure>
+      <figure>
+        <blockquote>
+          <p>I think the CraftBeacon is a wonderful tool! It has been really helpful for me to see the overall arc of my characters and story and anything that creates a gap. What readers may be confused on, the structure.</p>
+        </blockquote>
+        <figcaption>C.D. Furgison, writing <cite>The Lion and The Lamb</cite>, book one of a trilogy</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- ═══════════════════════════════════
