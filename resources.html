@@ -387,6 +387,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       border: 1px solid var(--cb-amber);
       transition: background 0.2s, color 0.2s;
     }
+    .resource-cta p a strong { color: inherit; }
     .resource-cta p a:hover,
     .resource-cta p a:focus-visible { background: transparent; color: var(--cb-amber); }
     .resource-cta-form { max-width: 480px; margin-top: 0.9rem; }
@@ -826,6 +827,11 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
     </aside>
 
     <main class="content">
+
+      <!-- Free report, first thing on the page. Same words as the box in Writing tools. -->
+      <div class="resource-cta">
+        <p><strong>Curious how your draft is landing?</strong> The free Manuscript Health Report diagnoses structure, character and pacing, then hands the work back to you. CraftBeacon never writes your pages. <a href="tools.html#manuscript-health-report" onclick="fbq('trackCustom', 'ResourcesCtaClick', {section: 'top', destination: 'health-report'}); gtag('event', 'resources_cta_click', {section: 'top', destination: 'health-report'});"><strong>Get your free report &rarr;</strong></a></p>
+      </div>
 
       <!-- ─── FROM CRAFTBEACON ─── -->
       <div class="resource-section" id="craftbeacon">

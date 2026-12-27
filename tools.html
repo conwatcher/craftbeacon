@@ -1075,6 +1075,13 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
           }).join('');
       }
 
+      // Google Analytics steps for the free report only: form opened, file chosen,
+      // and why a submission was turned away. No file name, email or text is sent.
+      function trackFree(tool, step) {
+        if (Number(tool.price) !== 0 || typeof window.gtag !== 'function') return;
+        try { window.gtag('event', 'mhr_' + step); } catch (e) { /* tracking never blocks the page */ }
+      }
+
       function errString(code, fallback) {
         if (CONFIG && CONFIG.errors && CONFIG.errors[code]) return CONFIG.errors[code];
         return fallback || 'Something went wrong. Please try again.';
@@ -1481,11 +1488,13 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
         card.appendChild(panel);
 
         var built = false;
-        head.addEventListener('click', function () {
+        head.addEventListener('click', function (e) {
           var open = card.classList.toggle('open');
           head.setAttribute('aria-expanded', open ? 'true' : 'false');
           if (open && !built) {
             built = true;
+            // A real tap, or opened by a link straight to this tool.
+            trackFree(tool, e.isTrusted ? 'form_opened_tap' : 'form_opened_link');
             buildPanel(tool, panel);
           }
         });
@@ -1661,6 +1670,9 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
               if (tool.acceptedTypes && tool.acceptedTypes.length) {
                 input.accept = tool.acceptedTypes.join(',');
               }
+              input.addEventListener('change', function () {
+                if (this.files && this.files.length) trackFree(tool, 'file_chosen');
+              });
             } else if (field.type === 'number') {
               input = document.createElement('input');
               input.type = 'number';
@@ -1722,10 +1734,10 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
             if (field.type === 'file') return !(input.files && input.files.length);
             return !String(input.value || '').trim();
           });
-          if (missing) return errString('missingFields');
+          if (missing) return 'missingFields';
 
           var badConsent = requiredChecks.some(function (f) { return !inputs[f.key].checked; });
-          if (badConsent) return errString('consentRequired');
+          if (badConsent) return 'consentRequired';
 
           var fileFields = (tool.fields || []).filter(function (f) { return f.type === 'file'; });
           for (var i = 0; i < fileFields.length; i++) {
@@ -1736,9 +1748,9 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
             var okType = (tool.acceptedTypes || []).some(function (ext) {
               return name.endsWith(ext.toLowerCase());
             });
-            if (!okType) return errString('wrongFileType');
+            if (!okType) return 'wrongFileType';
             if (tool.maxFileSizeMb && file.size > tool.maxFileSizeMb * 1024 * 1024) {
-              return errString('fileTooLarge');
+              return 'fileTooLarge';
             }
           }
           return null;
@@ -1908,7 +1920,8 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
 
           var problem = clientValidate();
           if (problem) {
-            showFormError(problem);
+            trackFree(tool, 'stopped_' + problem);
+            showFormError(errString(problem));
             updateSubmitGate();
             return;
           }
@@ -1951,12 +1964,14 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
                 toWorking(res.data.message, res.data.jobId, email);
               } else {
                 var msg = (res.data && res.data.error) || errString('connectionFailed');
+                trackFree(tool, 'stopped_' + ((res.data && res.data.code) || 'connectionFailed'));
                 showFormError(msg);
                 submitBtn.textContent = 'Submit';
                 updateSubmitGate();
               }
             })
             .catch(function () {
+              trackFree(tool, 'stopped_connectionFailed');
               showFormError(errString('connectionFailed'));
               submitBtn.textContent = 'Submit';
               updateSubmitGate();
