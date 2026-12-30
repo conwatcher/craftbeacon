@@ -355,6 +355,43 @@ h1, h2, h3 {
 }
 .site-footer p { margin: 0; overflow-wrap: anywhere; }
 
+/* ---------- Policy pages (privacy.html, refunds.html) ---------- */
+.policy h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+.policy h2 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.4rem;
+}
+.policy-date { font-weight: 600; }
+.policy ul { padding-left: 1.25rem; }
+.policy ul li { margin-bottom: 0.4rem; }
+.table-scroll {
+  max-width: 52rem;
+  margin: 1rem 0 1.25rem;
+  overflow-x: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+}
+.policy table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+}
+.policy th, .policy td {
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+.policy thead th {
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+.policy tbody th { width: 34%; font-weight: 600; }
+.policy tbody tr + tr > * { border-top: 1px solid rgba(30, 58, 95, 0.18); }
+
 @media (min-width: 48rem) {
   .logo { width: 13rem; }
   .section { padding: 3.5rem 0; }
