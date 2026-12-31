@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net; connect-src https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net; base-uri 'self'; object-src 'none'; frame-src 'self' https://www.facebook.com; form-action https://www.facebook.com">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISBN, ASIN and Free Numbers — CraftBeacon</title>
+
+  <meta name="description" content="What your book’s ID number lets you do, where it can go, and how to start on Amazon without boxing yourself in." />
+
+  <!-- Analytics start-up lives in an external file so script-src needs no 'unsafe-inline' -->
+  <!-- Consent (EU/UK visitors are asked first). Must run before GA and Meta. -->
+  <script src="/assets/consent.js"></script>
+  <script src="assets/print-analytics.js"></script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
+  alt="" /></noscript>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/Favicon-Navy.png" />
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="/assets/fonts.css" />
+
+  <!-- Shared light palette - must precede the page's own <style> so page rules win -->
+  <link rel="stylesheet" href="/assets/theme.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cb-dark);
+      color: var(--cb-text);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Nav (same as print-setup.html) ─── */
+    .cb-nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(var(--cb-bg-rgb),0.97);
+      border-bottom: 0.5px solid var(--cb-border);
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo img { height: 36px; width: auto; }
+    .nav-links { display: flex; gap: 2.25rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cb-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--cb-amber); }
+    .nav-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .btn-nav-login {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cb-muted);
+      background: transparent;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .btn-nav-login:hover { color: var(--cb-text); }
+    .btn-nav-signup {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cb-amber);
+      background: transparent;
+      border: 0.5px solid var(--cb-amber);
+      padding: 0.45rem 1.1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-nav-signup:hover { background: var(--cb-amber-dim); }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      margin-left: 4px;
+    }
+    .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--cb-muted); transition: background 0.2s; }
+    .nav-hamburger:hover span { background: var(--cb-amber); }
+
+    /* ─── Header ─── */
+    .page-header { background: var(--cb-wash); border-bottom: 1px solid var(--cb-border); padding: 4rem 3rem 2.75rem; }
+    .page-header-content { max-width: 900px; margin: 0 auto; }
+    .page-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cb-amber); }
+    .page-header h1, .guide-main h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; line-height: 1.2; }
+    .page-header h1 { font-size: 2.8rem; margin: 0.6rem 0 1rem; }
+    .page-header p { color: var(--cb-muted); max-width: 680px; }
+
+    /* ─── Guide ─── */
+    .guide-main { max-width: 900px; margin: 0 auto; padding: 3rem 3rem 4rem; line-height: 1.65; }
+    .guide-main h2 { font-size: 1.45rem; margin-bottom: 0.8rem; }
+    .guide-main section { background: var(--cb-surface); border: 1px solid var(--cb-border); padding: 1.4rem; margin-bottom: 1.5rem; }
+    .guide-main p { margin-bottom: 0.8rem; }
+    .guide-main p:last-child { margin-bottom: 0; }
+    .guide-main ul, .guide-main ol { padding-left: 1.2rem; }
+    .guide-main li { margin-bottom: 0.5rem; }
+    .guide-main a { color: var(--cb-amber); }
+    .note { border-left: 2px solid var(--cb-amber); background: var(--cb-amber-dim); padding: 0.8rem 1rem; margin-top: 1rem; }
+    .myth { border-left: 2px solid var(--cb-red); padding: 0.2rem 0 0.2rem 1rem; margin-bottom: 1.1rem; }
+    .myth b { display: block; color: var(--cb-red); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .two div { background: var(--cb-surface2); padding: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.6rem; border-bottom: 1px solid var(--cb-border); }
+    thead th { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cb-amber); }
+    details { border-top: 1px solid var(--cb-border); padding: 0.8rem 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    details[open] summary { margin-bottom: 0.7rem; }
+    .part { text-align: center; border-top: 2px solid var(--cb-amber); padding: 1.4rem 0 0.2rem; margin: 2.5rem 0 1.2rem; }
+    .guide-main .part h2 { font-size: 1.8rem; margin: 0.3rem 0 0; }
+    .guide-main .checked { font-size: 0.9rem; color: var(--cb-muted); text-align: center; }
+
+    /* ─── Footer ─── */
+    .cb-footer {
+      padding: 2.25rem 3rem;
+      border-top: 0.5px solid var(--cb-border);
+      background: var(--cb-surface2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo-text { font-family: 'Playfair Display', serif; font-size: 0.92rem; font-weight: 600; color: var(--cb-amber); letter-spacing: 0.08em; text-transform: uppercase; }
+    .footer-sub { font-size: 0.75rem; font-weight: 400; color: var(--cb-muted); letter-spacing: 0.05em; margin-top: 0.2rem; }
+    .footer-links { display: flex; gap: 1.75rem; list-style: none; flex-wrap: wrap; row-gap: 0.6rem; }
+    .footer-links a { font-size: 0.8rem; font-weight: 300; letter-spacing: 0.08em; color: var(--cb-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--cb-amber); }
+    .footer-copy { flex-basis: 100%; font-size: 0.75rem; font-weight: 400; color: var(--cb-muted); letter-spacing: 0.05em; }
+
+    .nav-links .nav-faq-mobile, .nav-links .nav-signin-mobile { display: none; }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 980px) {
+      .cb-nav { flex-wrap: nowrap; padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .nav-actions .btn-nav-login { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--cb-dark);
+        border-bottom: 0.5px solid var(--cb-border);
+        padding: 1.25rem 1.5rem 1.5rem;
+        gap: 0;
+        z-index: 199;
+      }
+      .nav-mobile-open .nav-links li { border-bottom: 0.5px solid var(--cb-border); }
+      .nav-mobile-open .nav-links li:last-child { border-bottom: none; }
+      .nav-mobile-open .nav-links a { display: block; padding: 0.85rem 0; font-size: 0.9rem; }
+      .nav-links .nav-faq-mobile, .nav-links .nav-signin-mobile { display: list-item; }
+    }
+    @media (max-width: 768px) {
+      .nav-logo img { height: 30px; }
+      .btn-nav-signup { font-size: 0.76rem; padding: 0.4rem 0.85rem; }
+      .page-header { padding: 3rem 1.25rem 2rem; }
+      .page-header h1 { font-size: 2rem; }
+      .guide-main { padding: 2.25rem 1.25rem 3rem; }
+      .cb-footer { padding: 2rem 1.25rem; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 400px) {
+      .nav-wordmark { font-size: 0.95rem; }
+      .btn-nav-signup { padding: 0.35rem 0.6rem; letter-spacing: 0.06em; }
+    }
+    /* Phone: each table row becomes a card, so nothing scrolls sideways */
+    @media (max-width: 640px) {
+      .two { grid-template-columns: 1fr; }
+      thead { display: none; }
+      table, tbody, tr, th, td { display: block; width: 100%; }
+      tr { background: var(--cb-surface2); margin-bottom: 0.8rem; padding: 0.4rem; }
+      th, td { border: 0; padding: 0.2rem 0.6rem; }
+      td::before { content: attr(data-l) ": "; color: var(--cb-amber); font-weight: 600; }
+    }
+  </style>
+
+  <link rel="canonical" href="https://thecraftbeacon.com/isbn-guide.html" />
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CraftBeacon" />
+  <meta property="og:url" content="https://thecraftbeacon.com/isbn-guide.html" />
+  <meta property="og:title" content="ISBN, ASIN and Free Numbers — CraftBeacon" />
+  <meta property="og:description" content="What your book’s ID number lets you do, where it can go, and how to start on Amazon without boxing yourself in." />
+  <meta property="og:image" content="https://thecraftbeacon.com/assets/hero-lighthouse.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ISBN, ASIN and Free Numbers — CraftBeacon" />
+  <meta name="twitter:description" content="What your book’s ID number lets you do, where it can go, and how to start on Amazon without boxing yourself in." />
+  <meta name="twitter:image" content="https://thecraftbeacon.com/assets/hero-lighthouse.jpg" />
+</head>
+<body>
+
+  <nav class="cb-nav" role="navigation" aria-label="Main navigation">
+    <a class="nav-logo" href="/">
+      <img src="assets/Logo-Navy.png" alt="" />
+      <span class="nav-wordmark">CraftBeacon</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#philosophy">How it works</a></li>
+      <li><a href="services.html">What we offer</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="/#tiers">Pricing</a></li>
+      <li class="nav-faq-mobile"><a href="/#faq">FAQ</a></li>
+      <li><a href="resources.html" aria-current="page">Resources</a></li>
+      <li><a href="newsletter.html">Newsletter</a></li>
+      <li class="nav-signin-mobile"><a href="/login.html">Sign in</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn-nav-login" href="/login.html">Sign in</a>
+      <a class="btn-nav-signup" href="/login.html">Start free</a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+<header class="page-header"><div class="page-header-content"><div class="page-label">Free author guide</div><h1>ISBN, ASIN and “Free” Numbers</h1>
+<p>What your book’s ID number lets you do, where it can go, and how to start on Amazon without boxing yourself in.</p></div></header>
+
+<main class="guide-main">
+<section><h2>Start here</h2>
+<p><b>An ISBN is a passport, not a plane ticket.</b> It lets a book be identified wherever it travels. You still have to book each stop.</p>
+<ul><li><b>ASIN:</b> Amazon’s own product number. It stays at Amazon.</li>
+<li><b>Free ISBN:</b> a real ISBN that a platform lends you. It works only through that platform.</li>
+<li><b>Your own ISBN:</b> bought or obtained from your country’s ISBN agency (Bowker in the US). It goes where you send it, under your publisher name.</li></ul>
+<p class="note">Each format needs its own ISBN. Your paperback, hardcover and ebook don’t share one.</p></section>
+
+<section><h2>Three things that aren’t true</h2>
+<div class="myth"><b>“My ASIN lets me publish anywhere.”</b>It works only at Amazon. Your book can still go elsewhere; the number can’t.</div>
+<div class="myth"><b>“Expanded Distribution puts me in Walmart, Costco and libraries.”</b>It lists your KDP paperback with distributors in the US and UK so bookstores and libraries <i>can</i> order it. No one is promised to. It isn’t what puts you on Amazon’s foreign stores; your territory settings do that.</div>
+<div class="myth" style="margin-bottom:0"><b>“I can’t publish my ebook widely without buying an ISBN.”</b>Many stores don’t require one, and some services give you a free one.</div></section>
+
+<section><h2>Retailer or distributor?</h2><div class="two">
+<div><b>Retailer: the shop</b><p>Sells to readers from its own shelves. Amazon, Apple Books, Kobo, Google Play, Barnes &amp; Noble.</p></div>
+<div><b>Distributor: the delivery truck</b><p>Carries your book to other people’s shops. Draft2Digital, IngramSpark.</p></div></div>
+<p class="note">Some do a bit of both. KDP is Amazon’s shop with an optional truck (Expanded Distribution).</p></section>
+
+<section><h2>The free number map</h2><table><thead><tr><th>Platform</th><th>Free ID</th><th>Where it works</th><th>Know this</th></tr></thead><tbody><tr><th scope="row">Amazon KDP, ebook</th><td data-l="Free ID">ASIN</td><td data-l="Where it works">Amazon only</td><td data-l="Know this">No ISBN needed.</td></tr><tr><th scope="row">Amazon KDP, print</th><td data-l="Free ID">Free ISBN</td><td data-l="Where it works">KDP only</td><td data-l="Know this">Publisher shows as “Independently published.”</td></tr><tr><th scope="row">IngramSpark</th><td data-l="Free ID">Free ISBN (US only)</td><td data-l="Where it works">IngramSpark only</td><td data-l="Know this">Publisher shows as “Indy Pub.”</td></tr><tr><th scope="row">Draft2Digital</th><td data-l="Free ID">Free ISBN</td><td data-l="Where it works">Draft2Digital only</td><td data-l="Know this">D2D can still send that book to many stores.</td></tr><tr><th scope="row">Lulu</th><td data-l="Free ID">Free ISBN</td><td data-l="Where it works">Lulu only</td><td data-l="Know this">Lulu is listed as publisher. Its Global Distribution can reach other stores.</td></tr><tr><th scope="row">Kobo, ebook</th><td data-l="Free ID">Kobo’s own ID</td><td data-l="Where it works">Kobo</td><td data-l="Know this">Some Kobo partner stores need a real ISBN.</td></tr><tr><th scope="row">Google Play, ebook</th><td data-l="Free ID">GGKEY</td><td data-l="Where it works">Google only</td><td data-l="Know this">No ISBN needed.</td></tr><tr><th scope="row">Apple Books, ebook</th><td data-l="Free ID">No ISBN needed</td><td data-l="Where it works">Apple</td><td data-l="Know this">Have your own ISBN? Enter it the first time; you can’t add it later.</td></tr><tr><th scope="row">Barnes &amp; Noble Press, ebook</th><td data-l="Free ID">B&amp;N’s own ID</td><td data-l="Where it works">B&amp;N only</td><td data-l="Know this">No ISBN needed.</td></tr><tr><th scope="row">Barnes &amp; Noble Press, print</th><td data-l="Free ID">Free ISBN</td><td data-l="Where it works">B&amp;N only</td><td data-l="Know this">Publisher shows as “Barnes &amp; Noble Press.” Sells online, not automatically on store shelves. Bringing your own? It must never have been used with another retailer or distributor.</td></tr></tbody></table></section>
+
+<div class="part"><div class="page-label">From knowing to doing</div><h2>Your Publishing Game Plan</h2></div>
+
+<section><h2>Start on Amazon, go wider later</h2>
+<details open><summary>Ebook</summary><ol><li>Publish on KDP. You’ll get an ASIN; no ISBN required.</li><li>Leave <b>KDP Select</b> unchecked if you may go wide soon.</li><li>Later, upload the same book to other stores or a distributor. Your Kindle edition stays where it is.</li></ol></details>
+<details><summary>Paperback or hardcover with a free KDP ISBN</summary><ol><li>That number stays with KDP, and a published book’s ISBN can’t be changed.</li><li>To print elsewhere, set up that edition there with a different ISBN.</li><li>To switch the KDP book to your own ISBN, unpublish it and publish it again as a new edition.</li><li>If the book is in Expanded Distribution, turn that off before moving to another distributor.</li></ol></details>
+<details><summary>Planning to go wide from day one?</summary><p>Get your own ISBN before you upload your print book. It saves you doing the setup twice.</p></details></section>
+
+<section><h2>Kindle Unlimited changes the answer</h2>
+<p>Kindle Unlimited comes with <b>KDP Select</b>, a 90-day program. While your ebook is in it:</p>
+<ul><li>The <b>ebook</b> can’t be sold or posted anywhere else digitally, even with your own ISBN, even on your website.</li><li>Public libraries are an allowed exception.</li><li>Your <b>print</b> book can still be sold elsewhere.</li></ul>
+<p class="note">Enrollment can renew automatically. Before going wide, turn off auto-renew and wait for the current term to end.</p></section>
+
+<section><h2>Before you press Publish</h2><ul>
+<li>Will this book ever be sold outside Amazon?</li><li>Do you want your own publisher name on it?</li><li>Is KDP Select checked on purpose?</li><li>Does each format have the right number?</li><li>Have you read the platform’s current rules?</li></ul></section>
+
+<section><h2>Check the source</h2><ul><li><a href="https://kdp.amazon.com/en_US/help/topic/G201834170" target="_blank" rel="noopener">Amazon KDP: ISBNs</a></li><li><a href="https://kdp.amazon.com/en_US/help/topic/GQTT4W3T5AYK7L45" target="_blank" rel="noopener">Amazon KDP: Expanded Distribution</a></li><li><a href="https://kdp.amazon.com/en_US/help/topic/GD9PMU58BV24QFZ7" target="_blank" rel="noopener">Amazon KDP: KDP Select rules</a></li><li><a href="https://www.ingramspark.com/free-isbns" target="_blank" rel="noopener">IngramSpark: free ISBNs</a></li><li><a href="https://draft2digital.com/knowledge-base/" target="_blank" rel="noopener">Draft2Digital: help library</a></li><li><a href="https://help.lulu.com/en/support/solutions/articles/64000255456" target="_blank" rel="noopener">Lulu: Global Distribution</a></li><li><a href="https://kobowritinglife.zendesk.com/hc/en-us/articles/360059386031-ISBNs-and-Kobo-Writing-Life" target="_blank" rel="noopener">Kobo: ISBNs</a></li><li><a href="https://support.google.com/books/partner/answer/3431108?hl=en" target="_blank" rel="noopener">Google Play Books: ISBNs</a></li><li><a href="https://press.barnesandnoble.com/" target="_blank" rel="noopener">Barnes &amp; Noble Press</a></li><li><a href="https://support.apple.com/guide/pages/publish-a-book-to-apple-books-tan229f2ef0c/mac" target="_blank" rel="noopener">Apple Books: publishing and ISBNs</a></li></ul></section>
+<p class="checked">Rules last checked December 30, 2026. Platforms change them, so confirm before you publish.</p>
+</main>
+
+  <footer class="cb-footer" role="contentinfo">
+    <div>
+      <div class="footer-logo-text">CraftBeacon</div>
+      <div class="footer-sub">The AI that coaches instead of writing.</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="/privacy.html#cookies" data-cb-consent-open>Cookie settings</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="services.html">What We Offer</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:patrick@thecraftbeacon.com">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 CraftBeacon · thecraftbeacon.com · The writing coach that never writes for you.</p>
+  </footer>
+
+  <script src="assets/nav-toggle.js"></script>
+</body>
+</html>

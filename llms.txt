@@ -29,6 +29,7 @@ CraftBeacon is organized into three coaching lanes: Writing (the craft of the ma
 
 - [QR & Barcode Maker](https://thecraftbeacon.com/codes.html): free QR codes and ISBN barcodes for authors, made in the browser; it encodes numbers and addresses the author already has and writes nothing
 - [Print Setup Guide](https://thecraftbeacon.com/print-setup.html): free trim, spine and cover numbers for KDP and IngramSpark, with step-by-step setup for Word, LibreOffice and Scrivener; it calculates from numbers the author enters and writes nothing
+- [ISBN, ASIN and Free Numbers](https://thecraftbeacon.com/isbn-guide.html): free guide to what each book ID number lets an author do, where each free one works, and how to start on Amazon and go wider later
 
 ## Field guides
 

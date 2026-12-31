@@ -1,4 +1,4 @@
-/* Analytics start-up for print-setup.html — GA4 + Meta Pixel PageView, same IDs as codes.html.
+/* Analytics start-up for print-setup.html and isbn-guide.html — GA4 + Meta Pixel PageView, same IDs as codes.html.
    Kept in an external file so the page's CSP can leave 'unsafe-inline' out of script-src.
    cbTrackPrint() sends only the event name and a small fixed label (platform, guide or field name).
    It never sends a trim size, page count, spine width or any other value the author enters. */
