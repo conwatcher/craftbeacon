@@ -1,7 +1,8 @@
 /* Print Setup Guide (print-setup.html).
    Everything runs in the visitor's browser: assets/print-calc.js does the math from the numbers in
-   assets/print-config.js, and this file only reads the form and draws the results. No network
-   requests, nothing stored or uploaded. Analytics events carry a fixed label, never an entered value. */
+   assets/print-config.js, and this file only reads the form and draws the results. Nothing entered
+   here is stored or uploaded. The numbers open with a Beacon Brief sign-up, which lives in
+   assets/brief-gate.js. Analytics events carry a fixed label, never an entered value. */
 (function () {
   'use strict';
 
@@ -164,8 +165,27 @@
       '</div>';
   }
 
+  // The numbers and the software steps open with The Beacon Brief.
+  var gate = null, stepSoftware = $('step-software');
+
+  function initGate() {
+    if (!window.cbBriefGate) return;   // sign-up script missing: leave the page open
+    gate = window.cbBriefGate({
+      tool: 'print', holder: $('briefGate'),
+      onOpen: function () { stepSoftware.hidden = false; render(); }
+    });
+    if (gate.isOpen()) { gate.status(); return; }
+    stepSoftware.hidden = true;
+    gate.ask();
+  }
+
   function render() {
     syncPlatforms();
+    if (gate && !gate.isOpen()) {
+      customBox.hidden = trimSel.value !== 'custom';
+      resultsEl.innerHTML = '';
+      return;
+    }
     var inp = readInputs();
     if (inp.error) {
       resultsEl.innerHTML = '<p class="status-line">' + escapeHtml(inp.error) + '</p>';
@@ -294,5 +314,6 @@
   });
   $('reportLink').addEventListener('click', function () { track('print_step_report_click'); });
 
+  initGate();
   render();
 })();

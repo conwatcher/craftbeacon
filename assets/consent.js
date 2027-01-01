@@ -78,6 +78,10 @@
 
   var choice = readChoice();
   var gated = isGatedRegion();
+
+  // Same region test, used by the free tools: where it is true, The Beacon Brief
+  // sign-up is offered and not required. To require it everywhere, set this to false.
+  w.cbSignupOptional = gated;
   var holding = choice === 'denied' || (choice === null && gated);
 
   /* ── Google Analytics ── */

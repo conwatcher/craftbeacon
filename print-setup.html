@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net; connect-src https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net; base-uri 'self'; object-src 'none'; frame-src 'self' https://www.facebook.com; form-action https://www.facebook.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net; connect-src https://craftbeacon-tools.conwatcher.workers.dev https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net; base-uri 'self'; object-src 'none'; frame-src 'self' https://www.facebook.com; form-action https://www.facebook.com">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Print Setup Guide — CraftBeacon</title>
 
-  <meta name="description" content="Get your trim, spine and cover numbers for KDP and IngramSpark, then the exact steps to enter them in Word, LibreOffice or Scrivener. Free, in your browser, nothing uploaded." />
+  <meta name="description" content="Get your trim, spine and cover numbers for KDP and IngramSpark, then the exact steps to enter them in Word, LibreOffice or Scrivener. Free with The Beacon Brief newsletter, and your book’s details never leave your browser." />
 
   <!-- Analytics start-up lives in an external file so script-src needs no 'unsafe-inline' -->
   <!-- Consent (EU/UK visitors are asked first). Must run before GA and Meta. -->
@@ -24,6 +24,7 @@
 
   <!-- Shared light palette - must precede the page's own <style> so page rules win -->
   <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/brief-gate.css">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -352,11 +353,11 @@
   <meta property="og:site_name" content="CraftBeacon" />
   <meta property="og:url" content="https://thecraftbeacon.com/print-setup.html" />
   <meta property="og:title" content="Print Setup Guide — CraftBeacon" />
-  <meta property="og:description" content="Get your trim, spine and cover numbers for KDP and IngramSpark, then the exact steps to enter them in Word, LibreOffice or Scrivener. Free, in your browser, nothing uploaded." />
+  <meta property="og:description" content="Get your trim, spine and cover numbers for KDP and IngramSpark, then the exact steps to enter them in Word, LibreOffice or Scrivener. Free with The Beacon Brief newsletter, and your book’s details never leave your browser." />
   <meta property="og:image" content="https://thecraftbeacon.com/assets/hero-lighthouse.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Print Setup Guide — CraftBeacon" />
-  <meta name="twitter:description" content="Get your trim, spine and cover numbers for KDP and IngramSpark, then the exact steps to enter them in Word, LibreOffice or Scrivener. Free, in your browser, nothing uploaded." />
+  <meta name="twitter:description" content="Get your trim, spine and cover numbers for KDP and IngramSpark, then the exact steps to enter them in Word, LibreOffice or Scrivener. Free with The Beacon Brief newsletter, and your book’s details never leave your browser." />
   <meta name="twitter:image" content="https://thecraftbeacon.com/assets/hero-lighthouse.jpg" />
 </head>
 <body>
@@ -389,7 +390,8 @@
     <div class="page-header-content">
       <div class="page-label">Free utility</div>
       <h1>Print Setup Guide</h1>
-      <p>Enter your trim size, page count and paper. You get your interior page setup, spine width and full cover size for KDP and IngramSpark, then the exact steps to enter those numbers in Word, LibreOffice or Scrivener. Everything happens in your browser. Nothing you enter is sent to us or stored. This page calculates from the numbers you give it. It doesn&rsquo;t write anything for your book.</p>
+      <p>Enter your trim size, page count and paper. You get your interior page setup, spine width and full cover size for KDP and IngramSpark, then the exact steps to enter those numbers in Word, LibreOffice or Scrivener. The math happens in your browser, and your book&rsquo;s details are never sent to us or stored. This page calculates from the numbers you give it. It doesn&rsquo;t write anything for your book.</p>
+      <p style="margin-top:0.9rem;" data-brief-optional="It&rsquo;s free. You can also sign up here for The Beacon Brief, our newsletter for authors, if you&rsquo;d like it.">It&rsquo;s free with The Beacon Brief, our newsletter for authors. Sign up once, and leave whenever you like.</p>
     </div>
   </header>
 
@@ -451,6 +453,8 @@
     <!-- ═══ Step 2 ═══ -->
     <section class="maker" id="step-numbers" aria-labelledby="numbersHeading">
       <h2 id="numbersHeading"><span class="step-num">Step 2</span>Your numbers</h2>
+      <!-- Beacon Brief sign-up. Filled by assets/brief-gate.js. -->
+      <div id="briefGate" hidden></div>
       <div id="results" aria-live="polite"></div>
       <p class="sr-only" id="copyStatus" role="status"></p>
     </section>
@@ -466,7 +470,7 @@
       <p class="report-line">Notice a step that moved? <a id="reportLink" href="mailto:patrick@thecraftbeacon.com?subject=Print%20Setup%20Guide%3A%20step%20update">Tell us</a>.</p>
     </section>
 
-    <p class="handoff-note"><strong>Check before you finalize.</strong> These numbers come from each platform&rsquo;s published specifications as of the verified dates shown above. Confirm them against the platform&rsquo;s own template before you finalize your files. CraftBeacon does not store anything you enter.</p>
+    <p class="handoff-note"><strong>Check before you finalize.</strong> These numbers come from each platform&rsquo;s published specifications as of the verified dates shown above. Confirm them against the platform&rsquo;s own template before you finalize your files. CraftBeacon does not store your book&rsquo;s details.</p>
 
   </main>
 
@@ -490,6 +494,7 @@
 
   <script src="assets/print-config.js"></script>
   <script src="assets/print-calc.js"></script>
+  <script src="assets/brief-gate.js"></script>
   <script src="assets/print.js"></script>
 </body>
 </html>

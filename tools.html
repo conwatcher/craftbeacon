@@ -46,6 +46,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
 
   <!-- Shared light palette - must precede the page's own <style> so page rules win -->
   <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/brief-gate.css">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -939,7 +940,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
         <a class="tool-card-head" href="codes.html">
           <div>
             <h3>QR &amp; Barcode Maker</h3>
-            <div class="tagline">Make a QR code or an ISBN barcode for your book. It runs in your browser, and nothing is uploaded or stored.</div>
+            <div class="tagline">Make a QR code or an ISBN barcode for your book. Your codes are made in your browser and never uploaded. Free, and includes The Beacon Brief newsletter. Unsubscribe anytime.</div>
           </div>
           <span class="tool-price">Free</span>
         </a>
@@ -948,7 +949,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
         <a class="tool-card-head" href="print-setup.html">
           <div>
             <h3>Print Setup Guide</h3>
-            <div class="tagline">Get your trim, spine and cover numbers for KDP and IngramSpark, then the exact steps to enter them in Word, LibreOffice or Scrivener. It runs in your browser, and nothing is uploaded or stored.</div>
+            <div class="tagline">Get your trim, spine and cover numbers for KDP and IngramSpark, then the exact steps to enter them in Word, LibreOffice or Scrivener. Your book&rsquo;s details never leave your browser. Free, and includes The Beacon Brief newsletter. Unsubscribe anytime.</div>
           </div>
           <span class="tool-price">Free</span>
         </a>
@@ -1623,6 +1624,12 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
         var inputs = {};   // key -> input element
         var idBase = 'f-' + tool.slug + '-';
 
+        // In the EU, the UK and nearby (set by consent.js) the newsletter tick is optional.
+        var signupOptional = !!window.cbSignupOptional;
+        function mustTick(f) {
+          return f.type === 'checkbox' && f.required && !(signupOptional && f.optionalLabel);
+        }
+
         (tool.fields || []).forEach(function (field) {
           var wrap = el('div', 'field');
           var input;
@@ -1635,8 +1642,8 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
             input.type = 'checkbox';
             input.id = id;
             var span = el('span');
-            span.appendChild(document.createTextNode(field.label + ' '));
-            if (field.required) span.appendChild(el('em', 'req-mark', '*'));
+            span.appendChild(document.createTextNode((mustTick(field) || !field.optionalLabel ? field.label : field.optionalLabel) + ' '));
+            if (mustTick(field)) span.appendChild(el('em', 'req-mark', '*'));
             checkLabel.appendChild(input);
             checkLabel.appendChild(span);
             wrap.appendChild(checkLabel);
@@ -1686,7 +1693,8 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
             wrap.appendChild(input);
           }
 
-          if (field.help) wrap.appendChild(el('p', 'field-help', field.help));
+          var help = (field.type === 'checkbox' && field.optionalHelp && !mustTick(field)) ? field.optionalHelp : field.help;
+          if (help) wrap.appendChild(el('p', 'field-help', help));
           inputs[field.key] = input;
           form.appendChild(wrap);
         });
@@ -1705,9 +1713,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
         form.appendChild(submitBtn);
 
         /* A required checkbox gates the submit control: disabled until checked */
-        var requiredChecks = (tool.fields || []).filter(function (f) {
-          return f.type === 'checkbox' && f.required;
-        });
+        var requiredChecks = (tool.fields || []).filter(mustTick);
         function updateSubmitGate() {
           var blocked = requiredChecks.some(function (f) { return !inputs[f.key].checked; });
           submitBtn.disabled = blocked;
@@ -1857,6 +1863,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
           // A complete job can still carry an error (email delivery failed) —
           // in that case this page is the only copy of the report.
           if (d.error) vComplete.appendChild(el('p', 'email-warn', d.error));
+          if (d.leave) vComplete.appendChild(leaveRow(d.leave));
 
           var box = el('div', 'report-box');
           box.innerHTML = renderReport(String(d.report || ''));
@@ -1878,6 +1885,37 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
           });
           vComplete.appendChild(copyBtn);
           show(vComplete);
+        }
+
+        // Just joined The Beacon Brief with this report: leaving is one tap, right here.
+        function leaveRow(code) {
+          // One sign-up also opens the free browser tools (assets/brief-gate.js).
+          try {
+            localStorage.setItem('cb_brief', 'open');
+            localStorage.setItem('cb_brief_leave', code);
+          } catch (e) { /* storage blocked */ }
+          var row = el('div', 'brief-status');
+          var text = el('p', null, 'You’re signed up for The Beacon Brief. Not for you? Leaving takes one tap, and you keep your report.');
+          text.setAttribute('role', 'status');
+          row.appendChild(text);
+          var btn = el('button', 'brief-btn-quiet', 'Leave the list');
+          btn.type = 'button';
+          btn.addEventListener('click', function () {
+            btn.disabled = true;
+            fetch(RELAY + '/leave', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code })
+            }).then(function (r) {
+              if (!r.ok) throw new Error('leave ' + r.status);
+              try { localStorage.removeItem('cb_brief_leave'); } catch (e) { /* storage blocked */ }
+              text.textContent = 'Done. You’re off the list, and your report is still yours.';
+              row.removeChild(btn);
+            }).catch(function () {
+              btn.disabled = false;
+              text.textContent = 'That didn’t go through. Try once more, or use the Unsubscribe link in any email from us.';
+            });
+          });
+          row.appendChild(btn);
+          return row;
         }
 
         function fallbackCopy(text, done) {
@@ -1938,6 +1976,8 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
               fd.append(field.key, input.value);
             }
           });
+
+          if (signupOptional) fd.append('signup_optional', '1');
 
           var email = inputs.email ? String(inputs.email.value).trim() : '';
 

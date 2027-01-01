@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net; connect-src https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net; base-uri 'self'; object-src 'none'; frame-src 'self' https://www.facebook.com; form-action https://www.facebook.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.g.doubleclick.net; connect-src https://craftbeacon-tools.conwatcher.workers.dev https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://*.g.doubleclick.net; base-uri 'self'; object-src 'none'; frame-src 'self' https://www.facebook.com; form-action https://www.facebook.com">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free QR &amp; Barcode Maker for Authors — CraftBeacon</title>
 
-  <meta name="description" content="Make a QR code or an ISBN barcode for your book, free. Everything happens in your browser. Nothing is uploaded or stored." />
+  <meta name="description" content="Make a QR code or an ISBN barcode for your book, free with The Beacon Brief newsletter. Codes are made in your browser, and nothing you enter is uploaded." />
 
   <!-- Analytics start-up lives in an external file so script-src needs no 'unsafe-inline' -->
   <!-- Consent (EU/UK visitors are asked first). Must run before GA and Meta. -->
@@ -24,6 +24,7 @@
 
   <!-- Shared light palette - must precede the page's own <style> so page rules win -->
   <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/brief-gate.css">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -364,11 +365,11 @@
   <meta property="og:site_name" content="CraftBeacon" />
   <meta property="og:url" content="https://thecraftbeacon.com/codes.html" />
   <meta property="og:title" content="Free QR &amp; Barcode Maker for Authors — CraftBeacon" />
-  <meta property="og:description" content="Make a QR code or an ISBN barcode for your book, free. Everything happens in your browser. Nothing is uploaded or stored." />
+  <meta property="og:description" content="Make a QR code or an ISBN barcode for your book, free with The Beacon Brief newsletter. Codes are made in your browser, and nothing you enter is uploaded." />
   <meta property="og:image" content="https://thecraftbeacon.com/assets/hero-lighthouse.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free QR &amp; Barcode Maker for Authors — CraftBeacon" />
-  <meta name="twitter:description" content="Make a QR code or an ISBN barcode for your book, free. Everything happens in your browser. Nothing is uploaded or stored." />
+  <meta name="twitter:description" content="Make a QR code or an ISBN barcode for your book, free with The Beacon Brief newsletter. Codes are made in your browser, and nothing you enter is uploaded." />
   <meta name="twitter:image" content="https://thecraftbeacon.com/assets/hero-lighthouse.jpg" />
 </head>
 <body>
@@ -401,7 +402,8 @@
     <div class="page-header-content">
       <div class="page-label">Free utility</div>
       <h1>Free QR &amp; Barcode Maker for Authors</h1>
-      <p>Three small makers for the things that go on a book: a QR code, an ISBN barcode, and an optional price strip. Everything happens in your browser. Nothing you type or upload is sent to us or stored. These tools turn information you already have into a picture. They don&rsquo;t write anything for your book.</p>
+      <p>Three small makers for the things that go on a book: a QR code, an ISBN barcode, and an optional price strip. Your codes are made in your browser, and the addresses, ISBNs and images you enter are never sent to us or stored. These tools turn information you already have into a picture. They don&rsquo;t write anything for your book.</p>
+      <p style="margin-top:0.9rem;" data-brief-optional="Downloads are free. You can also sign up here for The Beacon Brief, our newsletter for authors, if you&rsquo;d like it.">Downloads are free with The Beacon Brief, our newsletter for authors. Sign up once, and leave whenever you like.</p>
       <ul class="explain">
         <li><strong>QR code.</strong> A web address drawn as a picture a phone can read.</li>
         <li><strong>ISBN barcode.</strong> Your book&rsquo;s ISBN drawn as bars so retailers&rsquo; scanners can read it. The ISBN is the number; the barcode is just that number drawn as bars. This page draws an ISBN you already own. It never issues or looks up ISBNs.</li>
@@ -411,6 +413,9 @@
   </header>
 
   <main class="codes-main">
+
+    <!-- Beacon Brief sign-up. Filled by assets/brief-gate.js; codes.js moves it under the download button that was pressed. -->
+    <div id="briefGate" hidden></div>
 
     <!-- ═══ QR code maker ═══ -->
     <section class="maker" id="qr-maker" aria-labelledby="qrHeading">
@@ -551,6 +556,7 @@
   </footer>
 
   <script src="assets/vendor/bwip-js-4.11.4.min.js"></script>
+  <script src="assets/brief-gate.js"></script>
   <script src="assets/codes.js"></script>
 </body>
 </html>

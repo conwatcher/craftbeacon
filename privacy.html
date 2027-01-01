@@ -213,7 +213,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
     }
     .doc-body p strong { color: var(--cb-text); font-weight: 400; }
     /* Land #cookies (linked from the consent banner) below the sticky nav */
-    #cookies { scroll-margin-top: 6rem; }
+    #cookies, #newsletter { scroll-margin-top: 6rem; }
     .doc-body a {
       color: var(--cb-amber);
       text-decoration: underline;
@@ -439,7 +439,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
     <div class="doc-head-inner">
       <div class="section-label">Privacy</div>
       <h1>What we hold, and <em>what we don't</em></h1>
-      <p class="doc-updated">Last updated December 11, 2026</p>
+      <p class="doc-updated">Last updated December 31, 2026</p>
     </div>
   </header>
 
@@ -453,7 +453,7 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
     <p>CraftBeacon is an AI writing coaching service for authors, operated from the United States and available to authors anywhere. When this page says <strong>we</strong> or <strong>us</strong>, it means CraftBeacon. If you have a question about anything here, you can reach a real person at <a href="mailto:patrick@thecraftbeacon.com">patrick@thecraftbeacon.com</a>.</p>
 
     <h2>What we collect</h2>
-    <p>There are three kinds of information involved in using CraftBeacon, and it's worth being precise about each.</p>
+    <p>There are a few kinds of information involved in using CraftBeacon, and it's worth being precise about each.</p>
 
     <h3>Your account information</h3>
     <p>When you sign up, we collect your name and email address, and — if you join a paid membership — your payment is processed for us by a third party. We never see or store your full card details ourselves; those stay with the payment processor described below.</p>
@@ -470,6 +470,12 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
     <p>If you use one of the standalone Author Tools (like the free Manuscript Health Report), we store the email address you submit it under, a running count of how many words you've used toward your free yearly allowance, and how many times you've submitted. This is what lets us apply your allowance correctly and keeps the free tool from being abused. We do not store the manuscript text you submit — it's used only to generate your report, then discarded. The generated report itself is kept for seven days, in case it needs to be resent, and is then automatically and permanently deleted. To enforce the free report's daily limit, we also keep a count tied to your IP address for 24 hours, after which it deletes itself.</p>
     <p>The QR &amp; Barcode Maker runs entirely in your browser: the web addresses, ISBNs and logo images you enter are never sent to or stored by CraftBeacon.</p>
     <p>The Print Setup Guide runs entirely in your browser: the page counts, trim sizes and other details you enter are never sent to or stored by CraftBeacon.</p>
+
+    <h3 id="newsletter">The Beacon Brief newsletter</h3>
+    <p>The Beacon Brief is our newsletter for authors. The Manuscript Health Report, the QR &amp; Barcode Maker and the Print Setup Guide are free with a sign-up to it. If you're in the EU, the UK or a nearby region, signing up is your choice, and those tools are free either way.</p>
+    <p>When you sign up, we keep your email address, the date, and which page you signed up on. MailerLite holds the list and sends the emails, and it tells us which issues were opened and which links were clicked. We use your address to send the newsletter, and we don't sell it or share it with anyone else.</p>
+    <p>You can leave at any time, and leaving never closes a free tool to you. There is a "Leave the list" button right after you sign up, a leave link in the report email if you joined with a Manuscript Health Report, and an Unsubscribe link at the bottom of every issue. After you leave, we keep your address marked as unsubscribed, only so that we don't add you back by mistake. Ask us, and we'll delete it completely.</p>
+    <p>So that you sign up only once, the free tools leave a short note in your browser's storage. It doesn't contain your email address. To stop abuse of the sign-up, we also keep a count tied to your IP address for 24 hours, after which it deletes itself.</p>
 
     <h3>Basic usage information</h3>
     <p>Like most websites, CraftBeacon uses analytics to understand how the site is used — which pages are visited, roughly where visitors come from, and how they move through the site. This is standard web traffic information, handled by the analytics service named below, and it is not tied to the content of your coaching.</p>
@@ -498,6 +504,14 @@ src="https://www.facebook.com/tr?id=1659330215146600&ev=PageView&noscript=1"
       <div class="svc-row">
         <div class="svc-name">Supabase</div>
         <div class="svc-use">Handles membership accounts and sign-in, and stores the short session record, the coaching memory, and the Author Tools usage record described above.</div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-name">MailerLite</div>
+        <div class="svc-use">Holds the mailing list for The Beacon Brief and sends each issue.</div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-name">Resend</div>
+        <div class="svc-use">Sends our service emails, such as your finished report.</div>
       </div>
       <div class="svc-row">
         <div class="svc-name">Google Analytics</div>

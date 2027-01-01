@@ -1,0 +1,35 @@
+/* The Beacon Brief sign-up card (assets/brief-gate.js), plus leave.html's button.
+   Uses the shared palette, so theme.css must load first. */
+.brief-card, .brief-status {
+  text-align: left;
+  border: 1px solid var(--cb-border);
+  border-left: 2px solid var(--cb-amber);
+  background: var(--cb-surface);
+  padding: 1.1rem;
+  margin: 1rem 0 1.2rem;
+}
+.brief-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 400; line-height: 1.3; margin-bottom: 0.4rem; }
+.brief-text, .brief-status p { font-size: 1rem; font-weight: 300; line-height: 1.65; margin-bottom: 1rem; }
+.brief-status p { margin-bottom: 0.7rem; outline: none; }
+.brief-status p:last-child { margin-bottom: 0; }
+.brief-card .field-check { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 1.1rem; cursor: pointer; }
+.brief-card .field-check input[type="checkbox"] { margin-top: 0.3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--cb-amber); flex-shrink: 0; cursor: pointer; }
+.brief-card .field-check span { font-size: 0.95rem; font-weight: 300; line-height: 1.55; }
+.brief-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 0.5rem; }
+.brief-card .field-help a { color: var(--cb-amber); }
+.brief-btn, .brief-btn-quiet {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--cb-amber);
+  cursor: pointer;
+}
+.brief-btn { background: var(--cb-amber); color: #fff; }
+.brief-btn-quiet { background: transparent; color: var(--cb-amber); }
+.brief-btn-quiet:hover { background: var(--cb-amber-dim); }
+.brief-btn:disabled, .brief-btn-quiet:disabled { opacity: 0.45; cursor: not-allowed; }
+.brief-btn:focus-visible, .brief-btn-quiet:focus-visible { outline: 2px solid var(--cb-amber-light); outline-offset: 2px; }

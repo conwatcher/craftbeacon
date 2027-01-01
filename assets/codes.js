@@ -1,6 +1,7 @@
 /* QR & Barcode Maker (codes.html).
    Everything runs in the visitor's browser: bwip-js draws the codes, a canvas draws the PNGs
-   and prepares the optional logo. No network requests, nothing stored or uploaded.
+   and prepares the optional logo. Nothing entered here is stored or uploaded. The downloads
+   open with a Beacon Brief sign-up, which lives in assets/brief-gate.js.
    The pure helpers (ISBN checks, add-on digits, URL tidy-up) are exported at the bottom
    so they can be tested from node. */
 (function () {
@@ -179,6 +180,30 @@
 
   function track(type) { if (window.cbTrackDownload) window.cbTrackDownload(type); }
 
+  /* ─── Downloads open with The Beacon Brief ─── */
+
+  var gate = null, gateHolder = null, waiting = null;
+
+  // Runs the download, or shows the sign-up under the button that was pressed and runs it after.
+  function whenOpen(button, download) {
+    if (!gate || gate.isOpen()) return download();
+    waiting = download;
+    button.closest('.maker-grid').after(gateHolder);
+    gate.ask();
+    gateHolder.scrollIntoView({ block: 'nearest' });
+    gateHolder.querySelector('input').focus({ preventScroll: true });
+  }
+
+  function initGate() {
+    if (!window.cbBriefGate) return;   // sign-up script missing: leave the downloads open
+    gateHolder = $('briefGate');
+    gate = window.cbBriefGate({
+      tool: 'codes', holder: gateHolder,
+      onOpen: function () { if (waiting) { waiting(); waiting = null; } }
+    });
+    if (gate.isOpen()) gate.status();
+  }
+
   function $(id) { return document.getElementById(id); }
 
   // One preview + download pair. getCode() returns the current code object or null.
@@ -198,12 +223,15 @@
         svgBtn.disabled = pngBtn.disabled = !code;
       },
       init: function () {
-        svgBtn.addEventListener('click', function () {
+        svgBtn.addEventListener('click', function () { whenOpen(svgBtn, saveSvg); });
+        pngBtn.addEventListener('click', function () { whenOpen(pngBtn, savePng); });
+
+        function saveSvg() {
           var code = getCode(); if (!code) return;
           saveBlob(svgBlob(code), getName() + '.svg');
           track(getType());
-        });
-        pngBtn.addEventListener('click', function () {
+        }
+        function savePng() {
           var code = getCode(); if (!code) return;
           pngBlob(code).then(function (r) {
             saveBlob(r.blob, getName() + '.png');
@@ -212,7 +240,7 @@
             $(prefix + 'Error').textContent = 'Your browser couldn’t make the PNG. The SVG download should still work.';
             $(prefix + 'Error').classList.add('show');
           });
-        });
+        }
       }
     };
   }
@@ -350,6 +378,7 @@
     });
     return;
   }
+  initGate();
   initQr();
   initIsbn();
 })();
